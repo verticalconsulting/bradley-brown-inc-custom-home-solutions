@@ -1,8 +1,9 @@
 import React from "react";
+import TurnstileWidget from "@/components/security/TurnstileWidget";
 
 const inputClass = "w-full border border-[#E2D9CC] rounded-lg px-4 py-3.5 text-base focus:outline-none focus:ring-2 focus:ring-[#C4922A]/30 focus:border-[#C4922A] bg-white";
 
-export default function ContactStep({ data, onChange }) {
+export default function ContactStep({ data, onChange, onCaptchaToken, onCaptchaConfigured, captchaResetKey = 0 }) {
   const update = (field, val) => onChange({ ...data, [field]: val });
   const smsConsent = data.smsConsent || false;
 
@@ -59,6 +60,13 @@ export default function ContactStep({ data, onChange }) {
             <span className="text-slate-500">Our team will reach out to arrange a convenient time for an on-site consultation at no cost or obligation.</span>
           </label>
         </div>
+
+        {/* Spam protection */}
+        <TurnstileWidget
+          onToken={onCaptchaToken}
+          onConfigured={onCaptchaConfigured}
+          resetKey={captchaResetKey}
+        />
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { Send, CheckCircle } from "lucide-react";
+import TurnstileWidget from "@/components/security/TurnstileWidget";
 
 const projectTypes = [
   "Custom Home",
@@ -21,16 +22,43 @@ export default function LeadCaptureForm({ source = "Website", onSuccess }) {
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
+  const [honeypot, setHoneypot] = useState("");
+  const [captchaToken, setCaptchaToken] = useState("");
+  const [captchaRequired, setCaptchaRequired] = useState(false);
+  const [captchaResetKey, setCaptchaResetKey] = useState(0);
 
   const update = (field, value) => setForm(prev => ({ ...prev, [field]: value }));
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (loading) return; // Prevent double-submits
+    if (honeypot) return; // Honeypot filled — silently drop the bot submission
     setError("");
+
+    if (captchaRequired && !captchaToken) {
+      setError("Please complete the quick verification below before sending.");
+      return;
+    }
+
     setLoading(true);
 
     try {
+      // Verify the visitor before anything is written to the database.
+      let captchaPass = null;
+      if (captchaRequired) {
+        const verification = await base44.functions.invoke("verifyCaptcha", {
+          token: captchaToken,
+          email: form.email,
+        });
+        if (!verification?.data?.success) {
+          setCaptchaToken("");
+          setCaptchaResetKey((key) => key + 1);
+          setError("We couldn't verify that you're human. Please try again.");
+          return;
+        }
+        captchaPass = verification.data.pass || null;
+      }
+
       const record = await base44.entities.Lead.create({
         name: form.name,
         email: form.email,
@@ -42,6 +70,7 @@ export default function LeadCaptureForm({ source = "Website", onSuccess }) {
           : form.message,
         source,
         status: "new",
+        captcha_pass: captchaPass || undefined,
       });
 
       base44.analytics.track({
@@ -68,7 +97,12 @@ export default function LeadCaptureForm({ source = "Website", onSuccess }) {
       fetch("https://formspree.io/f/xeeranrd", {
         method: "POST",
         headers: { "Accept": "application/json", "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, source, sms_consent: smsConsent ? "yes" : "no" }),
+        body: JSON.stringify({
+          ...form,
+          source,
+          sms_consent: smsConsent ? "yes" : "no",
+          _gotcha: honeypot,
+        }),
       }).catch(() => { /* ignore — lead is already saved */ });
 
       setSubmitted(true);
@@ -170,6 +204,26 @@ export default function LeadCaptureForm({ source = "Website", onSuccess }) {
           <span className="text-slate-400">Message frequency varies. Message and data rates may apply. Reply STOP to opt out. Reply HELP for help. Consent is not a condition of purchase.</span>
         </label>
       </div>
+
+      {/* Formspree honeypot — hidden from visitors and screen readers */}
+      <div className="absolute -left-[9999px] w-px h-px overflow-hidden" aria-hidden="true">
+        <label htmlFor="lead-gotcha">Leave this field empty</label>
+        <input
+          id="lead-gotcha"
+          type="text"
+          name="_gotcha"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+        />
+      </div>
+
+      <TurnstileWidget
+        onToken={setCaptchaToken}
+        onConfigured={setCaptchaRequired}
+        resetKey={captchaResetKey}
+      />
 
       {error && (
         <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">

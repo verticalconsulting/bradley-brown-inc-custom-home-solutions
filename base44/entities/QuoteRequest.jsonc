@@ -98,6 +98,10 @@
     "design_concept_prompt": {
       "type": "string",
       "description": "Final assembled prompt used to generate the design concept"
+    },
+    "captcha_pass": {
+      "type": "string",
+      "description": "Signed proof that the submission passed the Turnstile captcha check"
     }
   },
   "required": [

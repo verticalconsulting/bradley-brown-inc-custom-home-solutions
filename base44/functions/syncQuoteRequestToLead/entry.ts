@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
+import { isValidCaptchaPass } from '../../shared/captcha.ts';
 
 Deno.serve(async (req) => {
   try {
@@ -21,6 +22,16 @@ Deno.serve(async (req) => {
 
     // Support direct calls with quote data, or entity automation payload
     const quoteData = body.data || body;
+
+    // Captcha gate. Submissions from the protected estimator carry a signed pass;
+    // a present but invalid/expired pass means a forged or replayed request, so the
+    // lead is discarded silently (200 keeps the automation from retrying).
+    const captchaPass = quoteData?.captcha_pass;
+    if (captchaPass && !(await isValidCaptchaPass(captchaPass))) {
+      console.warn('[syncQuoteRequestToLead] Discarded submission with invalid captcha proof');
+      return Response.json({ success: true, skipped: true, reason: 'captcha_failed' });
+    }
+
     const { name, email, phone, location, project_type, description, budget_range } = quoteData;
 
     if (!name || !email) {

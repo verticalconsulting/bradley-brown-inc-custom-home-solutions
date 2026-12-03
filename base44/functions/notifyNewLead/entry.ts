@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.20';
+import { isValidCaptchaPass } from '../../shared/captcha.ts';
 
 Deno.serve(async (req) => {
   try {
@@ -45,6 +46,14 @@ Deno.serve(async (req) => {
     }
 
     const { data } = payload;
+
+    // Captcha gate. A present but invalid/expired pass means a forged or replayed
+    // submission — drop it silently instead of alerting the admin.
+    const captchaPass = data?.captcha_pass;
+    if (captchaPass && !(await isValidCaptchaPass(captchaPass))) {
+      console.warn("[notifyNewLead] Discarded notification for invalid captcha proof");
+      return Response.json({ status: "skipped", reason: "captcha_failed" });
+    }
 
     const name = data?.name || "Unknown";
     const email = data?.email || "N/A";

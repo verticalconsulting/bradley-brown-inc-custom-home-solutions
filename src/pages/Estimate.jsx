@@ -94,6 +94,9 @@ export default function Estimate() {
   const [designError, setDesignError] = useState("");
   const navigate = useNavigate();
   const [utmParams, setUtmParams] = useState("");
+  const [captchaToken, setCaptchaToken] = useState("");
+  const [captchaRequired, setCaptchaRequired] = useState(false);
+  const [captchaResetKey, setCaptchaResetKey] = useState(0);
 
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);
@@ -154,7 +157,7 @@ export default function Estimate() {
     if (step === 0) return !!data.project_type;
     if (step === 1) return !!data.location && !!data.description;
     if (step === 2) return true;
-    if (step === 3) return !!data.name && !!data.email;
+    if (step === 3) return !!data.name && !!data.email && (!captchaRequired || !!captchaToken);
     return true;
   };
 
@@ -173,13 +176,30 @@ export default function Estimate() {
   };
 
   const submitAndGenerate = async () => {
-    setStep(RESULT_STEP);
     setLoading(true);
     setError("");
     setDesignError("");
     setDesignConcept(null);
 
     try {
+      // Verify the visitor before anything is written to the database.
+      let captchaPass = null;
+      if (captchaRequired) {
+        const verification = await base44.functions.invoke("verifyCaptcha", {
+          token: captchaToken,
+          email: data.email,
+        });
+        if (!verification?.data?.success) {
+          setCaptchaToken("");
+          setCaptchaResetKey((key) => key + 1);
+          setError("We couldn't verify that you're human. Please complete the check and try again.");
+          return;
+        }
+        captchaPass = verification.data.pass || null;
+      }
+
+      setStep(RESULT_STEP);
+
       base44.analytics.track({
         eventName: "estimate_request_submitted",
         properties: {
@@ -211,6 +231,7 @@ export default function Estimate() {
           inspiration_image_urls: data.inspiration_images?.length ? data.inspiration_images : undefined,
           design_style_prompt: data.design_style_prompt || undefined,
           style_preset: data.style_preset || undefined,
+          captcha_pass: captchaPass || undefined,
         }),
         base44.entities.Lead.create({
           name: data.name,
@@ -220,6 +241,7 @@ export default function Estimate() {
           message: data.description + scheduleNote + (data.location ? `\n\nLocation: ${data.location}` : "") + (data.budget_range ? `\nBudget: ${data.budget_range}` : "") + (data.timeline ? `\nTimeline: ${data.timeline}` : ""),
           source: `Estimate Page (AI Wizard)${utmParams ? ` | ${utmParams}` : ""}`,
           status: "new",
+          captcha_pass: captchaPass || undefined,
         }),
       ]);
 
@@ -384,7 +406,13 @@ export default function Estimate() {
             <DesignInspirationStep data={data} onChange={updated => setData(d => ({ ...d, ...updated }))} />
           )}
           {step === 3 && (
-            <ContactStep data={data} onChange={updated => setData(d => ({ ...d, ...updated }))} />
+            <ContactStep
+              data={data}
+              onChange={updated => setData(d => ({ ...d, ...updated }))}
+              onCaptchaToken={setCaptchaToken}
+              onCaptchaConfigured={setCaptchaRequired}
+              captchaResetKey={captchaResetKey}
+            />
           )}
           {step === RESULT_STEP && (
             <>

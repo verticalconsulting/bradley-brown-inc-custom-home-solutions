@@ -46,6 +46,10 @@
     },
     "notes": {
       "type": "string"
+    },
+    "captcha_pass": {
+      "type": "string",
+      "description": "Signed proof that the submission passed the Turnstile captcha check"
     }
   },
   "required": [
