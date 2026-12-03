@@ -12,11 +12,11 @@ Deno.serve(async (req) => {
 
     // Newest errors first, bounded: only the 5 newest distinct messages are used,
     // so there is no reason to ship every error from the last 24 hours.
-    const recentPage = await base44.asServiceRole.entities.IndexingLog.filter(
+    const recentLogs = await base44.asServiceRole.entities.IndexingLog.filter(
       { success: false, created_date: { $gte: since } },
-      { sort: '-created_date', limit: 200 }
+      '-created_date',
+      200
     );
-    const recentLogs = recentPage?.items || [];
 
     if (!recentLogs.length) {
       return Response.json({ message: "No error logs in the last 24 hours.", resolved: [] });
