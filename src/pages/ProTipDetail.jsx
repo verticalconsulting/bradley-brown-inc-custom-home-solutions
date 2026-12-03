@@ -7,6 +7,27 @@ import { format } from "date-fns";
 import ReactMarkdown from "react-markdown";
 import SEOHead from "@/components/SEOHead";
 import { Helmet } from "react-helmet-async";
+import BlogEstimateBar from "@/components/blog/BlogEstimateBar";
+
+// Blog posts carry their market in a location tag when one was assigned.
+const LOCATION_TAGS = [
+  "Brandon",
+  "Flowood",
+  "Pearl",
+  "Madison",
+  "Ridgeland",
+  "Jackson",
+  "Clinton",
+  "Rankin County",
+];
+
+const resolveCity = (post) => {
+  const tags = [post?.location, ...(Array.isArray(post?.tags) ? post.tags : [])].filter(Boolean);
+  const match = tags.find((tag) =>
+    LOCATION_TAGS.some((city) => String(tag).toLowerCase().includes(city.toLowerCase()))
+  );
+  return match ? String(match).trim() : "Central Mississippi";
+};
 
 export default function ProTipDetail() {
   const { slug } = useParams();
@@ -197,6 +218,8 @@ export default function ProTipDetail() {
           </div>
         </div>
       </article>
+
+      <BlogEstimateBar city={resolveCity(post)} />
     </div>
   );
 }
