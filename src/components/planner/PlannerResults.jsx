@@ -1,9 +1,22 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Clock, AlertTriangle, CheckSquare, FileDown, FileText, RefreshCw, Phone } from "lucide-react";
+import { base44 } from "@/api/base44Client";
+import PlannerExportModal from "@/components/planner/PlannerExportModal";
+
+const LEAD_PROJECT_TYPES = {
+  kitchen: "Kitchen Remodel",
+  bathroom: "Bathroom Renovation",
+  addition: "Room Addition",
+  whole_home: "Other",
+  outdoor: "Outdoor Living",
+  custom_home: "Custom Home",
+};
 
 export default function PlannerResults({ results, answers, onRestart }) {
   const [exporting, setExporting] = useState(false);
+  const [exportModalOpen, setExportModalOpen] = useState(false);
+  const [pdfReady, setPdfReady] = useState(false);
   const navigate = useNavigate();
 
   const colorMap = {
@@ -21,7 +34,7 @@ export default function PlannerResults({ results, answers, onRestart }) {
     return acc;
   }, {});
 
-  const handleExportPDF = async () => {
+  const generatePDF = async () => {
     setExporting(true);
     try {
       const { jsPDF } = await import("jspdf");
@@ -112,9 +125,30 @@ export default function PlannerResults({ results, answers, onRestart }) {
       doc.save("renovation-plan.pdf");
     } catch (err) {
       console.error("PDF export failed:", err);
+      throw err;
     } finally {
       setExporting(false);
     }
+  };
+
+  const handleExportWithLead = async ({ name, email, phone }) => {
+    // The download doubles as a lead: save the visitor first, then hand them the PDF.
+    await base44.entities.Lead.create({
+      name,
+      email,
+      phone: phone || "",
+      project_type: LEAD_PROJECT_TYPES[answers.project_type] || "Other",
+      source: "renovation_planner",
+      status: "new",
+    });
+
+    base44.analytics.track({
+      eventName: "lead_captured",
+      properties: { source: "renovation_planner", project_type: answers.project_type },
+    });
+
+    await generatePDF();
+    setPdfReady(true);
   };
 
   const handleAttachToQuote = () => {
@@ -185,7 +219,10 @@ export default function PlannerResults({ results, answers, onRestart }) {
       {/* Action buttons */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
         <button
-          onClick={handleExportPDF}
+          onClick={() => {
+            setPdfReady(false);
+            setExportModalOpen(true);
+          }}
           disabled={exporting}
           className="flex items-center justify-center gap-2 bg-[#1E2D3D] text-white px-5 py-3 min-h-[48px] rounded-lg font-semibold text-sm hover:bg-[#2C3E50] transition-colors disabled:opacity-50"
         >
@@ -217,6 +254,13 @@ export default function PlannerResults({ results, answers, onRestart }) {
           <Phone className="w-4 h-4" /> Call to Discuss
         </a>
       </div>
+
+      <PlannerExportModal
+        open={exportModalOpen}
+        onOpenChange={setExportModalOpen}
+        onDownload={handleExportWithLead}
+        downloaded={pdfReady}
+      />
     </div>
   );
 }
