@@ -76,8 +76,12 @@ export default function SEOHead({
   page,
   totalPages,
 }) {
-  const finalTitle = buildTitle(title);
-  const finalDescription = truncate(description, 160);
+  const finalTitle = ogType === "article"
+    ? (title?.trim() ? (title.trim().endsWith(` | ${SITE_NAME}`) ? title.trim() : `${title.trim()} | ${SITE_NAME}`) : SITE_NAME)
+    : buildTitle(title);
+  const finalDescription = ogType === "article"
+    ? (description?.trim() || DEFAULT_DESCRIPTION)
+    : truncate(description, 160);
   // If caller passed an explicit canonical, normalize it. Otherwise build from current URL.
   const finalCanonical = canonicalUrl
     ? getCanonicalUrl(canonicalUrl, page && page > 1 ? { page } : {})
