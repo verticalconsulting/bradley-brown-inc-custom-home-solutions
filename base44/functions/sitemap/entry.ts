@@ -6,6 +6,7 @@ const SITE_URL = "https://bradleybrowninc.com";
 const STATIC_PAGES = [
   { url: "/", priority: "1.0", changefreq: "weekly" },
   { url: "/services", priority: "0.9", changefreq: "monthly" },
+  { url: "/service-area", priority: "0.8", changefreq: "monthly" },
   { url: "/services/custom-home-building", priority: "0.8", changefreq: "monthly" },
   { url: "/services/kitchen-remodeling", priority: "0.8", changefreq: "monthly" },
   { url: "/services/bathroom-remodeling", priority: "0.8", changefreq: "monthly" },

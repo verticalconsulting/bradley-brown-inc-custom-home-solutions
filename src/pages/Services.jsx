@@ -155,17 +155,14 @@ export default function Services() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <h2 className="text-2xl md:text-3xl font-bold text-[#1E2D3D] mb-3">Areas We Serve in Central Mississippi</h2>
           <p className="text-slate-600 mb-6 max-w-2xl mx-auto">
-            Bradley Brown Inc. serves homeowners across Rankin, Madison, and Hinds counties — and the greater Jackson metro area. Explore our dedicated local pages:
+            Bradley Brown Inc. serves Brandon, Rankin County, and nearby Central Mississippi communities.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
+            <Link to="/service-area" className="inline-flex items-center gap-1.5 bg-white border border-sky-200 text-sky-700 px-5 py-2.5 rounded-full font-semibold text-sm hover:bg-sky-50 transition-colors">
+              <MapPin className="w-4 h-4" /> View Our Service Area
+            </Link>
             <Link to="/remodeling-brandon-ms" className="inline-flex items-center gap-1.5 bg-white border border-sky-200 text-sky-700 px-5 py-2.5 rounded-full font-semibold text-sm hover:bg-sky-50 transition-colors">
               <MapPin className="w-4 h-4" /> Brandon, MS Remodeling
-            </Link>
-            <Link to="/madison-ms-home-remodeling" className="inline-flex items-center gap-1.5 bg-white border border-sky-200 text-sky-700 px-5 py-2.5 rounded-full font-semibold text-sm hover:bg-sky-50 transition-colors">
-              <MapPin className="w-4 h-4" /> Madison, MS Remodeling
-            </Link>
-            <Link to="/remodeling-ms" className="inline-flex items-center gap-1.5 bg-white border border-sky-200 text-sky-700 px-5 py-2.5 rounded-full font-semibold text-sm hover:bg-sky-50 transition-colors">
-              <MapPin className="w-4 h-4" /> All of Central Mississippi
             </Link>
             <Link to="/custom-home-builder-brandon-ms" className="inline-flex items-center gap-1.5 bg-white border border-sky-200 text-sky-700 px-5 py-2.5 rounded-full font-semibold text-sm hover:bg-sky-50 transition-colors">
               <MapPin className="w-4 h-4" /> Custom Home Builder

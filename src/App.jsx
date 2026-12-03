@@ -17,6 +17,7 @@ const CRM = lazy(() => import('./pages/CRM'));
 const AgentChat = lazy(() => import('./pages/AgentChat'));
 const TikTokSync = lazy(() => import('./pages/TikTokSync'));
 const Estimate = lazy(() => import('./pages/Estimate'));
+const ServiceArea = lazy(() => import('./pages/ServiceArea'));
 const LandingCoreServices = lazy(() => import('./pages/LandingCoreServices'));
 const LandingPricing = lazy(() => import('./pages/LandingPricing'));
 const BathroomRemodelingBrandon = lazy(() => import('./pages/BathroomRemodelingBrandon'));
@@ -124,6 +125,7 @@ const AuthenticatedApp = () => {
       <Route path="/seodashboard" element={<LayoutWrapper currentPageName="SEODashboard"><AdminRoute><SEODashboard /></AdminRoute></LayoutWrapper>} />
       <Route path="/funnelanalysis" element={<LayoutWrapper currentPageName="FunnelAnalysis"><AdminRoute><FunnelAnalysis /></AdminRoute></LayoutWrapper>} />
       <Route path="/estimate" element={<LayoutWrapper currentPageName="Estimate"><Estimate /></LayoutWrapper>} />
+      <Route path="/service-area" element={<LayoutWrapper currentPageName="ServiceArea"><ServiceArea /></LayoutWrapper>} />
       <Route path="/contactform" element={<Navigate to="/estimate" replace />} />
       <Route path="/thank-you" element={<LayoutWrapper currentPageName="ThankYou"><ThankYou /></LayoutWrapper>} />
       <Route path="/leads" element={<LayoutWrapper currentPageName="Leads"><AdminRoute><Leads /></AdminRoute></LayoutWrapper>} />
