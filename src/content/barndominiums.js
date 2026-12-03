@@ -1,7 +1,7 @@
 // Service facts checked against the live service, portfolio and estimate pages on 2026-10-28.
 // No statewide availability, numeric pricing, schedule, guarantee or review-rating claims.
 export const barndominiums = {
-  title: "Mississippi Barndominium Builder | Bradley Brown Inc.",
+  title: "Barndominium Builder in Brandon, MS | Bradley Brown Inc.",
   description: "Bradley Brown Inc. builds barndominiums in Brandon and Central Mississippi. Explore living, garage and workshop layouts, then request an estimate.",
   canonical: "https://bradleybrowninc.com/services/barndominiums",
   h1: "Barndominium Builder in Mississippi",
