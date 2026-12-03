@@ -86,7 +86,7 @@ export default function ProTipDetail() {
   }
 
   const canonical = `https://bradleybrowninc.com/protips/${post.slug}`;
-  const description = post.meta_description || post.excerpt || `Expert home remodeling advice from Bradley Brown Inc. — ${post.title}`;
+  const description = post.meta_description?.trim() || post.excerpt?.trim() || `Expert home remodeling advice from Bradley Brown Inc. — ${post.title?.trim() || 'Pro Tips'}`;
 
   const slugServiceMap = { 'home-addition-ideas': '/services/room-additions', 'small-bathroom-ideas': '/services/bathroom-remodeling', 'energy-efficient-upgrades': '/services/custom-home-building', 'renovation-loans': '/pricing' };
   const catServiceMap = { 'home-remodeling': '/services', 'kitchen-remodeling': '/services/kitchen-remodeling', 'bathroom-remodeling': '/services/bathroom-remodeling', 'outdoor-living': '/services/outdoor-living', 'curb-appeal': '/services/outdoor-living', 'home-value': '/services/custom-home-building', 'interior-updates': '/services/kitchen-remodeling' };
