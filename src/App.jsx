@@ -46,6 +46,7 @@ const RenovationPlanner = lazy(() => import('./pages/RenovationPlanner'));
 const FinishPackageStudio = lazy(() => import('./pages/FinishPackageStudio'));
 const QRCode = lazy(() => import('./pages/QRCode'));
 const ProjectsAdmin = lazy(() => import('./pages/ProjectsAdmin'));
+const Unsubscribe = lazy(() => import('./pages/Unsubscribe'));
 import AdminRoute from './components/AdminRoute';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
@@ -192,6 +193,8 @@ const AuthenticatedApp = () => {
       <Route path="/jobsites" element={<Navigate to="/about" replace />} />
       <Route path="/jobsites/:slug" element={<LayoutWrapper currentPageName="JobsiteDetail"><JobsiteDetail /></LayoutWrapper>} />
       <Route path="/protips/:slug" element={<LayoutWrapper currentPageName="ProTipDetail"><ProTipDetail /></LayoutWrapper>} />
+      {/* Public unsubscribe page — reachable signed out, deliberately outside the site nav */}
+      <Route path="/unsubscribe" element={<Suspense fallback={<PageLoader />}><Unsubscribe /></Suspense>} />
       <Route path="/error" element={<LayoutWrapper currentPageName="ServerError"><Suspense fallback={<PageLoader />}><ServerError /></Suspense></LayoutWrapper>} />
       <Route path="*" element={<RedirectHandler><Suspense fallback={null}><PageNotFound /></Suspense></RedirectHandler>} />
     </Routes>
