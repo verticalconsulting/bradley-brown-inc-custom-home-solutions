@@ -89,6 +89,42 @@ export function normalizeToCanonical(pathOrUrl) {
   return REDIRECT_MAP[path] || REDIRECT_MAP[path.toLowerCase()] || path;
 }
 
+// Published content changes rarely, so the same reads are shared across calls
+// for a minute instead of hitting the database on every dashboard request.
+const CONTENT_CACHE_TTL_MS = 60_000;
+
+let publishedContentCache: {
+  at: number;
+  blogPosts: any[];
+  jobsites: any[];
+} | null = null;
+
+async function loadPublishedContent(base44) {
+  const now = Date.now();
+  if (publishedContentCache && now - publishedContentCache.at < CONTENT_CACHE_TTL_MS) {
+    return publishedContentCache;
+  }
+
+  let blogPosts = [];
+  let jobsites = [];
+  let complete = true;
+  try {
+    blogPosts = await base44.asServiceRole.entities.BlogPost.filter({ published: true });
+  } catch (_) {
+    complete = false;
+  }
+  try {
+    jobsites = await base44.asServiceRole.entities.JobCheckin.filter({ status: "published" });
+  } catch (_) {
+    complete = false;
+  }
+
+  const entry = { at: Date.now(), blogPosts, jobsites };
+  // A failed read is not cached, so the next call retries instead of serving gaps.
+  if (complete) publishedContentCache = entry;
+  return entry;
+}
+
 /**
  * Get all canonical paths (static + dynamic blog/jobsite URLs).
  * Matches the sitemap function's output exactly.
@@ -96,14 +132,7 @@ export function normalizeToCanonical(pathOrUrl) {
 export async function getAllCanonicalPaths(base44) {
   const staticPaths = STATIC_PAGES.map((p) => p.url);
 
-  let blogPosts = [];
-  let jobsites = [];
-  try {
-    blogPosts = await base44.asServiceRole.entities.BlogPost.filter({ published: true });
-  } catch (_) {}
-  try {
-    jobsites = await base44.asServiceRole.entities.JobCheckin.filter({ status: "published" });
-  } catch (_) {}
+  const { blogPosts, jobsites } = await loadPublishedContent(base44);
 
   const blogPaths = blogPosts.filter((b) => b.slug).map((b) => `/protips/${b.slug}`);
   const jobsitePaths = jobsites.filter((j) => j.slug).map((j) => `/jobsites/${j.slug}`);
