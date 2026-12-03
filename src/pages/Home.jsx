@@ -1,4 +1,4 @@
-import React, { lazy } from "react";
+import React, { lazy, useEffect } from "react";
 import SEOHead from "@/components/SEOHead";
 import { localBusinessSchema } from "@/components/seoSchemas";
 import HeroSection from "@/components/home/HeroSection";
@@ -36,6 +36,21 @@ const homeSchemaGraph = {
 };
 
 export default function Home() {
+  useEffect(() => {
+    // The host adds fallback metadata before React runs. Helmet owns the
+    // route-specific tags, so remove only unmanaged duplicates on the home
+    // route and restore them when navigating away.
+    const selector = [
+      'meta[name="description"]', 'meta[name="robots"]',
+      'meta[property^="og:"]', 'meta[name^="twitter:"]',
+      'link[rel="canonical"]'
+    ].join(',');
+    const fallbacks = [...document.head.querySelectorAll(selector)]
+      .filter((node) => !node.hasAttribute('data-rh'));
+    fallbacks.forEach((node) => node.remove());
+    return () => fallbacks.forEach((node) => document.head.appendChild(node));
+  }, []);
+
   const handleRefresh = async () => {
     // Simulate refresh
     await new Promise(resolve => setTimeout(resolve, 1000));
@@ -45,7 +60,7 @@ export default function Home() {
     <PullToRefresh onRefresh={handleRefresh}>
       <div>
         <SEOHead
-          title="Custom Home Builder & Remodeler in Brandon, MS | Bradley Brown Inc."
+          title="Custom Home Builder in Brandon, MS | Bradley Brown Inc."
           description="Custom homes, remodeling, additions, and outdoor living in Brandon and Central Mississippi. Explore Bradley Brown Inc.'s work and request a free estimate."
           schema={homeSchemaGraph}
           canonical="https://bradleybrowninc.com"
