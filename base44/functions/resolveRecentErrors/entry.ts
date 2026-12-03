@@ -10,11 +10,13 @@ Deno.serve(async (req) => {
 
     const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
 
-    // Fetch all error logs from the last 24 hours
-    const recentLogs = await base44.asServiceRole.entities.IndexingLog.filter({
-      success: false,
-      created_date: { $gte: since }
-    });
+    // Newest errors first, bounded: only the 5 newest distinct messages are used,
+    // so there is no reason to ship every error from the last 24 hours.
+    const recentPage = await base44.asServiceRole.entities.IndexingLog.filter(
+      { success: false, created_date: { $gte: since } },
+      { sort: '-created_date', limit: 200 }
+    );
+    const recentLogs = recentPage?.items || [];
 
     if (!recentLogs.length) {
       return Response.json({ message: "No error logs in the last 24 hours.", resolved: [] });
@@ -23,7 +25,7 @@ Deno.serve(async (req) => {
     // Deduplicate by error_message — keep last 5 unique
     const seenMessages = new Set();
     const uniqueErrors = [];
-    for (const log of recentLogs.sort((a, b) => new Date(b.created_date) - new Date(a.created_date))) {
+    for (const log of recentLogs) {
       const key = log.error_message || log.action || "unknown";
       if (!seenMessages.has(key)) {
         seenMessages.add(key);
