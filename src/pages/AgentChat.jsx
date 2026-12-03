@@ -10,7 +10,6 @@ export default function AgentChat() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(true);
   const bottomRef = useRef(null);
-  const pollRef = useRef(null);
 
   const fetchSessions = async () => {
     const data = await base44.entities.ChatSession.list("-updated_date", 50);
@@ -20,8 +19,11 @@ export default function AgentChat() {
 
   useEffect(() => {
     fetchSessions();
-    pollRef.current = setInterval(fetchSessions, 4000);
-    return () => clearInterval(pollRef.current);
+    // Live updates replace the old 4-second poll: refresh only when a session changes.
+    const unsubscribe = base44.entities.ChatSession.subscribe(() => {
+      fetchSessions();
+    });
+    return () => unsubscribe();
   }, []);
 
   // Keep selected session in sync
