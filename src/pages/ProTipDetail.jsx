@@ -86,6 +86,9 @@ export default function ProTipDetail() {
   }
 
   const canonical = `https://bradleybrowninc.com/protips/${post.slug}`;
+  const seoTitle = post.slug === 'affordable-small-bathroom-remodels-to-boost-value'
+    ? 'Affordable Small Bathroom Remodels to Boost Value'
+    : post.title?.trim() || 'Pro Tips';
   const description = post.meta_description?.trim() || post.excerpt?.trim() || `Expert home remodeling advice from Bradley Brown Inc. — ${post.title?.trim() || 'Pro Tips'}`;
 
   const slugServiceMap = { 'home-addition-ideas': '/services/room-additions', 'small-bathroom-ideas': '/services/bathroom-remodeling', 'energy-efficient-upgrades': '/services/custom-home-building', 'renovation-loans': '/pricing' };
@@ -111,7 +114,7 @@ export default function ProTipDetail() {
   return (
     <div className="min-h-screen bg-[#FAFAF8] pt-20">
       <SEOHead
-        title={post.title}
+        title={seoTitle}
         description={description}
         canonical={canonical}
         ogImage={post.image_url}
