@@ -17,6 +17,7 @@ User-agent: Googlebot
 Allow: /
 Disallow: /api/
 Disallow: /functions/
+Allow: /functions/sitemap
 Disallow: /AccountSettings
 Disallow: /Leads
 Disallow: /CRM
@@ -36,6 +37,7 @@ User-agent: Bingbot
 Allow: /
 Disallow: /api/
 Disallow: /functions/
+Allow: /functions/sitemap
 Disallow: /AccountSettings
 Disallow: /Leads
 Disallow: /CRM
@@ -55,6 +57,7 @@ User-agent: DuckDuckBot
 Allow: /
 Disallow: /api/
 Disallow: /functions/
+Allow: /functions/sitemap
 Disallow: /AccountSettings
 Disallow: /Leads
 Disallow: /CRM
@@ -74,6 +77,7 @@ User-agent: Slurp
 Allow: /
 Disallow: /api/
 Disallow: /functions/
+Allow: /functions/sitemap
 Disallow: /AccountSettings
 Disallow: /Leads
 Disallow: /CRM
@@ -103,6 +107,7 @@ User-agent: GPTBot
 Allow: /
 Disallow: /api/
 Disallow: /functions/
+Allow: /functions/sitemap
 Disallow: /AccountSettings
 Disallow: /Leads
 Disallow: /CRM
@@ -120,6 +125,7 @@ User-agent: ChatGPT-User
 Allow: /
 Disallow: /api/
 Disallow: /functions/
+Allow: /functions/sitemap
 Disallow: /AccountSettings
 Disallow: /Leads
 Disallow: /CRM
@@ -137,6 +143,7 @@ User-agent: OAI-SearchBot
 Allow: /
 Disallow: /api/
 Disallow: /functions/
+Allow: /functions/sitemap
 Disallow: /AccountSettings
 Disallow: /Leads
 Disallow: /CRM
@@ -154,6 +161,7 @@ User-agent: Google-Extended
 Allow: /
 Disallow: /api/
 Disallow: /functions/
+Allow: /functions/sitemap
 Disallow: /AccountSettings
 Disallow: /Leads
 Disallow: /CRM
@@ -171,6 +179,7 @@ User-agent: ClaudeBot
 Allow: /
 Disallow: /api/
 Disallow: /functions/
+Allow: /functions/sitemap
 Disallow: /AccountSettings
 Disallow: /Leads
 Disallow: /CRM
@@ -187,6 +196,7 @@ User-agent: anthropic-ai
 Allow: /
 Disallow: /api/
 Disallow: /functions/
+Allow: /functions/sitemap
 Disallow: /AccountSettings
 Disallow: /Leads
 Disallow: /CRM
@@ -204,6 +214,7 @@ User-agent: PerplexityBot
 Allow: /
 Disallow: /api/
 Disallow: /functions/
+Allow: /functions/sitemap
 Disallow: /AccountSettings
 Disallow: /Leads
 Disallow: /CRM
@@ -221,6 +232,7 @@ User-agent: CCBot
 Allow: /
 Disallow: /api/
 Disallow: /functions/
+Allow: /functions/sitemap
 Disallow: /AccountSettings
 Disallow: /Leads
 Disallow: /CRM
@@ -238,6 +250,7 @@ User-agent: Meta-ExternalAgent
 Allow: /
 Disallow: /api/
 Disallow: /functions/
+Allow: /functions/sitemap
 Disallow: /AccountSettings
 Disallow: /Leads
 Disallow: /CRM
@@ -275,6 +288,7 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /functions/
+Allow: /functions/sitemap
 Disallow: /AccountSettings
 Disallow: /Leads
 Disallow: /CRM
