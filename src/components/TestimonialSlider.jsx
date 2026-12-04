@@ -135,7 +135,7 @@ export default function TestimonialSlider({
     <section className="py-16 md:py-24 bg-[#1E2D3D]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
         <p className="text-sky-400 mb-2 text-sm font-semibold uppercase tracking-wider">Testimonials</p>
-        <h2 className="text-3xl md:text-4xl font-bold text-white mb-12">{title}</h2>
+        <h2 id="reviews-heading" className="text-3xl md:text-4xl font-bold text-white mb-12">{title}</h2>
 
         <div className="relative min-h-[220px] flex flex-col items-center justify-center">
           <Quote className="w-10 h-10 text-[#C4922A]/40 mb-4" />

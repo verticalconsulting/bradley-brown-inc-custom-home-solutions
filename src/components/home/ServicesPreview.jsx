@@ -69,7 +69,7 @@ export default function ServicesPreview() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-12">
           <p className="text-primary font-semibold text-sm uppercase tracking-wider mb-2">What We Do</p>
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground">Our Services</h2>
+          <h2 id="services-heading" className="text-3xl md:text-4xl font-bold text-foreground">Home Building and Improvement Services</h2>
           <p className="text-muted-foreground mt-3 max-w-xl mx-auto">From the foundation to the finishing touches, we handle every aspect of your construction project.</p>
         </div>
 
