@@ -39,7 +39,7 @@ export default function CTABanner() {
           </span>
         </div>
         <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-          Ready to Talk About Your Home Project?
+          Request a Free Project Estimate
         </h2>
         <p className="text-primary-foreground/80 mb-10 mx-auto text-lg max-w-xl">
           Tell us what you want to build or improve and receive a personalized
@@ -51,7 +51,7 @@ export default function CTABanner() {
             onClick={trackEstimateClick}
             className="bg-background text-primary px-8 py-5 min-h-[52px] text-lg font-bold rounded-3xl inline-flex items-center justify-center gap-2 hover:bg-accent transition-colors shadow-lg"
           >
-            Get My Free Estimate <Sparkles className="w-5 h-5" />
+            Request a Free Project Estimate <Sparkles className="w-5 h-5" />
             <ChevronRight className="w-5 h-5" />
           </Link>
           <a
