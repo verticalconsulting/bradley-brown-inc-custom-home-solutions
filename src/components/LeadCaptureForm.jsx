@@ -85,6 +85,9 @@ export default function LeadCaptureForm({ source = "Website", onSuccess }) {
           currency: "USD",
           lead_source: source,
         });
+        window.gtag("event", "estimate_inquiry_submitted", {
+          lead_source: source,
+        });
         window.gtag("event", "conversion", {
           send_to: "AW-17864041271/oJthCNukv4IdELfGnsZC",
           value: 75,
