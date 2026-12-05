@@ -255,6 +255,9 @@ export default function Estimate() {
           currency: 'USD',
           lead_source: 'ai_estimator',
         });
+        window.gtag('event', 'estimate_inquiry_submitted', {
+          lead_source: 'ai_estimator',
+        });
         window.gtag('event', 'conversion', {
           send_to: 'AW-17864041271/oJthCNukv4IdELfGnsZC',
           value: 75,
