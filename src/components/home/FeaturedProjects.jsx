@@ -63,7 +63,7 @@ export default function FeaturedProjects() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-12">
           <p className="font-semibold text-sm uppercase tracking-wider mb-2 text-[hsl(var(--background))]">OUR WORK</p>
-          <h2 className="text-3xl md:text-4xl font-bold text-[hsl(var(--background))]">Featured Projects</h2>
+          <h2 id="client-work-heading" className="text-3xl md:text-4xl font-bold text-[hsl(var(--background))]">Custom Homes and Remodeling Projects</h2>
           <p className="mt-3 max-w-xl mx-auto text-[hsl(var(--ring))]">A glimpse of the homes and spaces we've crafted across Central Mississippi.</p>
         </div>
 
