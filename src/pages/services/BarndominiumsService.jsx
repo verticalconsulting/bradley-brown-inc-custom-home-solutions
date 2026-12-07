@@ -58,7 +58,9 @@ export default function BarndominiumsService() {
           </nav>
           <p className="barndo-eyebrow">Brandon &amp; Central Mississippi</p>
           <h1 id="barndo-title">{page.h1}</h1>
-          <p className="barndo-opening">{page.opening}</p>
+          <p className="barndo-opening">
+            {page.opening[0]} {page.opening[1]} <Link to="/estimate">request an estimate</Link>.
+          </p>
           <EstimateLinks />
         </div>
       </section>

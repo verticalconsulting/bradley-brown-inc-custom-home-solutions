@@ -1,34 +1,37 @@
-// Service facts checked against the live service, portfolio and estimate pages on 2026-10-28.
+// Service facts checked against the live service, portfolio and estimate pages on 2026-12-07.
 // No statewide availability, numeric pricing, schedule, guarantee or review-rating claims.
 export const barndominiums = {
   title: "Barndominium Builder in Brandon, MS | Bradley Brown Inc.",
-  description: "Bradley Brown Inc. builds barndominiums in Brandon and Central Mississippi. Explore living, garage and workshop layouts, then request an estimate.",
+  description: "Barndominium construction in Brandon and Central Mississippi. Compare shell and turnkey scopes, plan your layout, and request an estimate.",
   canonical: "https://bradleybrowninc.com/services/barndominiums",
-  h1: "Barndominium Builder in Mississippi",
-  opening: "Bradley Brown Inc. offers barndominium construction in Brandon and Central Mississippi, with plans that can combine living space, a garage, a workshop or storage. If you are comparing barndominium builders in Mississippi, share your property location and intended uses to confirm project fit and request an estimate.",
+  h1: "Barndominium Builder in Brandon, MS",
+  opening: [
+    "Bradley Brown Inc. builds barndominiums in Brandon and Central Mississippi.",
+    "To find out if we can build on your property, share its location when you"
+  ],
   sections: [
     {
-      heading: "What can a barndominium include?",
+      heading: "Barndominium layouts for living, garage and workshop space",
       paragraphs: [
         "A barndominium can bring residential living and practical work or storage areas into one building plan. Bradley Brown Inc.'s service includes personalized layouts combining living quarters, garages, workshops and hobby space. Discuss which areas need residential finishes and which will be used for vehicles, equipment or storage.",
         "Bring your layout priorities and any drawings you already have. The structure, room arrangement, access and interior finishes should be defined for your project rather than assumed from a standard package."
       ]
     },
     {
-      heading: "Where does Bradley Brown Inc. build barndominiums?",
+      heading: "Barndominium construction in Brandon and Central Mississippi",
       paragraphs: [
         "Bradley Brown Inc. is based in Brandon, Mississippi, and presents Central Mississippi as its barndominium service area. Share the property's location and proposed work to confirm availability. This is not a promise of service at every address in Mississippi."
       ]
     },
     {
-      heading: "Shell or finished home: clarify the scope",
+      heading: "Compare shell and turnkey barndominium builds",
       paragraphs: [
         "The barndominium service describes shell builds and full turnkey builds. These are different scopes: a shell leaves interior work to be completed, while a turnkey proposal includes the agreed finished-home work. Ask for the inclusions and exclusions in writing before comparing estimates.",
         "Identify the living area, garage or shop space, site work, utility connections and finishes separately. Confirm who is responsible for each part of the project, including design documents and approvals. A shell estimate and a finished-home estimate are not interchangeable."
       ]
     },
     {
-      heading: "Start with the property and intended use",
+      heading: "What to prepare before requesting a barndominium estimate",
       paragraphs: [
         "When requesting an estimate, explain where the land is, whether you already own it, and how much living, garage, workshop or storage space you want. Include any known access or utility concerns and the finish level you have in mind.",
         "Discuss the actual property before relying on a price or construction schedule. Permitting, financing and insurance decisions need confirmation for your plans with the relevant authority, lender or insurer; this page does not establish eligibility."
