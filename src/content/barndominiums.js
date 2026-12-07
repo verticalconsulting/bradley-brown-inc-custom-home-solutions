@@ -18,12 +18,6 @@ export const barndominiums = {
       ]
     },
     {
-      heading: "Barndominium construction in Brandon and Central Mississippi",
-      paragraphs: [
-        "Bradley Brown Inc. is based in Brandon, Mississippi, and presents Central Mississippi as its barndominium service area. Share the property's location and proposed work to confirm availability. This is not a promise of service at every address in Mississippi."
-      ]
-    },
-    {
       heading: "Compare shell and turnkey barndominium builds",
       paragraphs: [
         "The barndominium service describes shell builds and full turnkey builds. These are different scopes: a shell leaves interior work to be completed, while a turnkey proposal includes the agreed finished-home work. Ask for the inclusions and exclusions in writing before comparing estimates.",
