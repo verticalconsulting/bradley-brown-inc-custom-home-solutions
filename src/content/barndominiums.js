@@ -7,7 +7,7 @@ export const barndominiums = {
   h1: "Barndominium Builder in Brandon, MS",
   opening: [
     "Bradley Brown Inc. builds barndominiums in Brandon and Central Mississippi.",
-    "To find out if we can build on your property, share its location when you"
+    "To confirm whether we build at your address, include your property location when you request an estimate."
   ],
   sections: [
     {
