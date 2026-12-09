@@ -91,9 +91,13 @@
     },
     "read": {
       "$or": [
-        {},
         {
-          "user_authenticated": false
+          "data.status": "published"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
         }
       ]
     },
