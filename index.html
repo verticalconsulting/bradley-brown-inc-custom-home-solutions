@@ -54,22 +54,8 @@
     <link rel="manifest" href="/manifest.json" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 
-    <!-- Meta Pixel Code — base code queued immediately, library loads after page load -->
-    <script>
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      var loadFbq=function(){s.parentNode.insertBefore(t,s)};
-      if(document.readyState==='complete'){loadFbq()}
-      else{window.addEventListener('load',loadFbq)}
-      }(window, document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', '865625803104097');
-      fbq('track', 'PageView');
-    </script>
+    <!-- Meta Pixel is injected by Base44 at serve time (pixel + PageView).
+         A hand-added base snippet here would init a second pixel and double-count. -->
 
     <!-- Norton Safe Web verification -->
     <meta name="norton-safeweb-site-verification" content="HNRK0ZBTER7OXPE45T3OKX91Y894PKFL1ITJYYA-MXUA2P49WMHR4X1PH8NVOCBNDOSA5YR5NV2979OP3JDKPKBATZXCSDHVSWAPEIBHW475PZPDG323NNA2H9J0N4UE" />
@@ -94,11 +80,6 @@
     </script>
   </head>
   <body>
-    <!-- Meta Pixel (noscript) -->
-    <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=865625803104097&ev=PageView&noscript=1"
-    /></noscript>
-
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
