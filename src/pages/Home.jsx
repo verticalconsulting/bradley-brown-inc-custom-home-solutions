@@ -7,6 +7,7 @@ import { homeAnswerFaqs } from "@/content/aiAnswerFirstContent";
 import PullToRefresh from "@/components/PullToRefresh";
 import IdleMount from "@/components/IdleMount";
 import VisibleMount from "@/components/VisibleMount";
+import MetaViewContent from "@/components/analytics/MetaViewContent";
 
 // Below-the-fold sections — code-split out of the homepage entry chunk and
 // mounted when the main thread is idle (after the hero is interactive).
@@ -55,6 +56,8 @@ export default function Home() {
           schema={homeSchemaGraph}
           canonical="https://bradleybrowninc.com"
         />
+        <MetaViewContent contentName="Bradley Brown Inc. — Custom Home Builder" contentCategory="home" />
+
         {/* Above the fold — eager, lightweight, immediate */}
         <HeroSection />
 

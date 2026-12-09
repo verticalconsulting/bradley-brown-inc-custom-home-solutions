@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { Send, CheckCircle } from "lucide-react";
 import TurnstileWidget from "@/components/security/TurnstileWidget";
+import { trackMetaEvent } from "@/lib/metaEvents";
 
 const projectTypes = [
   "Custom Home",
@@ -76,6 +77,11 @@ export default function LeadCaptureForm({ source = "Website", onSuccess }) {
       base44.analytics.track({
         eventName: "lead_captured",
         properties: { source, project_type: form.project_type },
+      });
+
+      trackMetaEvent("Lead", {
+        content_name: "Contact form",
+        content_category: form.project_type || "general",
       });
 
       // Fire Google Ads conversion pixel (best-effort — never block success)

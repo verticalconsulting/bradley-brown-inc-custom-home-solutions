@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import SEOHead from "@/components/SEOHead";
 import { base44 } from "@/api/base44Client";
 import { Phone, Calendar, Clock, MapPin, ChevronRight, Loader2, CheckCircle, AlertTriangle } from "lucide-react";
+import { trackMetaEvent } from "@/lib/metaEvents";
 
 const TIME_SLOTS = [
   { value: "08:00", label: "8:00 AM" },
@@ -91,6 +92,11 @@ export default function ScheduleVisit() {
           transaction_id: result.eventId || undefined,
         });
       }
+
+      trackMetaEvent("Lead", {
+        content_name: "Site visit booking",
+        content_category: form.project_type || "general",
+      });
       setSuccess({
         date: form.date,
         time: TIME_SLOTS.find((s) => s.value === form.time)?.label || form.time,

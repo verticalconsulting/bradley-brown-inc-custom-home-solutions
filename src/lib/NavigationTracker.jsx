@@ -37,10 +37,6 @@ export default function NavigationTracker() {
             });
         }
 
-        // Meta Pixel — fire a PageView on every SPA route change
-        if (typeof window.fbq === 'function') {
-            window.fbq('track', 'PageView');
-        }
     }, [location, isAuthenticated, Pages, mainPageKey]);
 
     return null;
