@@ -15,6 +15,28 @@ function parsePrice(value?: string): number | null {
   return Number.isFinite(amount) && amount > 0 ? amount : null;
 }
 
+// The catalog feed is identical for every caller, so hold each requested page
+// briefly instead of re-reading Service on every request.
+const CACHE_TTL_MS = 60_000;
+const pageCache = new Map<string, { page: any; readAt: number }>();
+
+async function readServicePage(base44: any, limit: number, cursor: string | null) {
+  const key = `${limit}:${cursor || ""}`;
+  const cached = pageCache.get(key);
+  if (cached && Date.now() - cached.readAt < CACHE_TTL_MS) return cached.page;
+
+  const page = await base44.asServiceRole.entities.Service.list({
+    limit,
+    ...(cursor ? { cursor } : {}),
+  });
+  if (pageCache.size >= 100) {
+    const oldest = pageCache.keys().next().value;
+    if (oldest !== undefined) pageCache.delete(oldest);
+  }
+  pageCache.set(key, { page, readAt: Date.now() });
+  return page;
+}
+
 export default async function (req: Request): Promise<Response> {
   try {
     const base44 = createClientFromRequest(req);
@@ -30,10 +52,7 @@ export default async function (req: Request): Promise<Response> {
     const cursor = body?.cursor || null;
     const limit = Math.min(Math.max(Number(body?.limit) || 100, 1), 500);
 
-    const page = await base44.asServiceRole.entities.Service.list({
-      limit,
-      ...(cursor ? { cursor } : {}),
-    });
+    const page = await readServicePage(base44, limit, cursor);
 
     const items = (page.items || [])
       .map((service) => {
