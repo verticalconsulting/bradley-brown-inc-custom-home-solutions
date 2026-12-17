@@ -4,6 +4,7 @@ import {
   SITE_URL,
   SITE_NAME,
   DEFAULT_OG_IMAGE,
+  DEFAULT_SOCIAL_IMAGE,
   DEFAULT_DESCRIPTION,
   absoluteUrl,
 } from "@/components/seo/seoSchemas";
@@ -18,7 +19,7 @@ import {
   getCurrentCanonicalUrl,
   getPaginationLinks,
 } from "@/components/seo/canonicalUrl";
-import { buildOgImageUrl, articleOgImageUrl } from "@/components/seo/ogImage";
+
 
 const TWITTER_HANDLE = "@bradleybrowninc";
 
@@ -106,22 +107,10 @@ export default function SEOHead({
     ? estimateReadingTime(article.content || article.wordCount || 0)
     : null;
 
-  // OG image priority: explicit ogImage > article-template dynamic OG > default dynamic OG > static fallback.
-  const dynamicOgImage = ogImage
-    ? null
-    : isArticle
-      ? articleOgImageUrl({
-          title: title || SITE_NAME,
-          description: finalDescription,
-          author: authorList[0]?.name,
-          publishedTime: article.publishedTime,
-        })
-      : buildOgImageUrl({
-          title: title || SITE_NAME,
-          description: finalDescription,
-          type: "default",
-        });
-  const finalImage = ogImage || dynamicOgImage || DEFAULT_OG_IMAGE;
+  // OG image: the page's own image when it has one, otherwise the 1200x630 raster
+  // brand card. Social crawlers (Facebook, LinkedIn, X) do not render SVG, so the
+  // /functions/og SVG endpoint is deliberately not used for og:image.
+  const finalImage = ogImage || DEFAULT_SOCIAL_IMAGE;
 
   // Auto-build article JSON-LD if caller didn't pass their own structuredData.
   const autoArticleSchema =

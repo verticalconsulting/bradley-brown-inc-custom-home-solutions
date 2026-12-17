@@ -29,13 +29,21 @@
     <link rel="apple-touch-icon" href="https://imagedelivery.net/dXRounTcgmfhZwbsZCZLTw/7a5b58fc-ec8d-45ea-0868-bebdc9ff4100/logo" />
     <meta name="theme-color" content="#0a3d62" />
 
-    <!-- Open Graph -->
+    <!-- Open Graph / Twitter — static defaults for non-JS crawlers.
+         Per-page tags are emitted by SEOHead. -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bradley Brown Inc." />
     <meta property="og:title" content="Custom Home Builder in Brandon, MS | Bradley Brown Inc." />
     <meta property="og:description" content="Custom homes, remodeling, additions, and outdoor living in Brandon and Central Mississippi. Explore Bradley Brown Inc.'s work and request a free estimate." />
     <meta property="og:url" content="https://bradleybrowninc.com/" />
-    <meta property="og:image" content="https://www.bradleybrowninc.com/og-image.jpg" />
+    <meta property="og:image" content="https://media.base44.com/images/public/699c758479c46f0580553750/a9622f609_blacklogobb.jpg/v1/fill/w_1200,h_630/a9622f609_blacklogobb.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Bradley Brown Inc., custom home builder in Brandon, Mississippi" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Custom Home Builder in Brandon, MS | Bradley Brown Inc." />
+    <meta name="twitter:description" content="Custom homes, remodeling, additions, and outdoor living in Brandon and Central Mississippi. Request a free estimate." />
+    <meta name="twitter:image" content="https://media.base44.com/images/public/699c758479c46f0580553750/a9622f609_blacklogobb.jpg/v1/fill/w_1200,h_630/a9622f609_blacklogobb.jpg" />
 
     <!-- Performance: preconnect ONLY first-paint-critical origins (hero image CDN + header logo).
          gtag and the Meta Pixel load after the load event, so preconnecting them is overuse. -->
@@ -60,22 +68,36 @@
     <!-- Norton Safe Web verification -->
     <meta name="norton-safeweb-site-verification" content="HNRK0ZBTER7OXPE45T3OKX91Y894PKFL1ITJYYA-MXUA2P49WMHR4X1PH8NVOCBNDOSA5YR5NV2979OP3JDKPKBATZXCSDHVSWAPEIBHW475PZPDG323NNA2H9J0N4UE" />
 
-    <!-- LocalBusiness structured data -->
+    <!-- LocalBusiness structured data — static fallback for non-JS crawlers.
+         The homepage also emits Organization + WebSite schema through SEOHead;
+         the shared @id lets search engines merge them into one business entity. -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "GeneralContractor",
+      "@id": "https://bradleybrowninc.com/#organization",
       "name": "Bradley Brown Inc.",
-      "description": "Custom home builder serving Brandon Mississippi.",
-      "url": "https://www.bradleybrowninc.com/",
+      "description": "Licensed custom home builder and remodeler serving Brandon and Central Mississippi.",
+      "url": "https://bradleybrowninc.com/",
       "telephone": "+1-844-351-4154",
+      "image": "https://media.base44.com/images/public/699c758479c46f0580553750/a9622f609_blacklogobb.jpg/v1/fill/w_1200,h_630/a9622f609_blacklogobb.jpg",
       "address": {
-        "@type": "104 Tiffany Drive",
+        "@type": "PostalAddress",
+        "streetAddress": "104 Tiffany Drive",
         "addressLocality": "Brandon",
         "addressRegion": "MS",
+        "postalCode": "39042",
         "addressCountry": "US"
       },
-      "areaServed": "Brandon Mississippi"
+      "areaServed": [
+        { "@type": "City", "name": "Brandon" },
+        { "@type": "City", "name": "Madison" },
+        { "@type": "AdministrativeArea", "name": "Rankin County" }
+      ],
+      "sameAs": [
+        "https://www.facebook.com/BradleyBrownInc",
+        "https://www.instagram.com/bradleybrowninc/"
+      ]
     }
     </script>
   </head>
