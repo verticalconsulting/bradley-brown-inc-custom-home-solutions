@@ -86,10 +86,18 @@ export default function ProTipDetail() {
   }
 
   const canonical = `https://bradleybrowninc.com/protips/${post.slug}`;
-  const seoTitle = post.slug === 'affordable-small-bathroom-remodels-to-boost-value'
-    ? 'Affordable Small Bathroom Remodels to Boost Value'
-    : post.title?.trim() || 'Pro Tips';
-  const description = post.meta_description?.trim() || post.excerpt?.trim() || `Expert home remodeling advice from Bradley Brown Inc. — ${post.title?.trim() || 'Pro Tips'}`;
+  const costGuide = post.slug === 'cost-to-build-a-custom-home-in-mississippi-2026';
+  const seoTitle = costGuide
+    ? 'Cost to Build a House in Mississippi'
+    : post.slug === 'affordable-small-bathroom-remodels-to-boost-value'
+      ? 'Affordable Small Bathroom Remodels to Boost Value'
+      : post.title?.trim() || 'Pro Tips';
+  const description = costGuide
+    ? 'Planning a custom home in Mississippi? See how site prep, utilities, permits, and finishes shape your 2026 budget before you request a free project estimate.'
+    : post.meta_description?.trim() || post.excerpt?.trim() || `Expert home remodeling advice from Bradley Brown Inc. — ${post.title?.trim() || 'Pro Tips'}`;
+  const excerpt = costGuide
+    ? 'There’s no single price for a custom home in Mississippi. Start with your square footage and finishes, then account for site prep, utilities, and permits.'
+    : post.excerpt;
 
   const slugServiceMap = { 'home-addition-ideas': '/services/room-additions', 'small-bathroom-ideas': '/services/bathroom-remodeling', 'energy-efficient-upgrades': '/services/custom-home-building', 'renovation-loans': '/pricing' };
   const catServiceMap = { 'home-remodeling': '/services', 'kitchen-remodeling': '/services/kitchen-remodeling', 'bathroom-remodeling': '/services/bathroom-remodeling', 'outdoor-living': '/services/outdoor-living', 'curb-appeal': '/services/outdoor-living', 'home-value': '/services/custom-home-building', 'interior-updates': '/services/kitchen-remodeling' };
@@ -173,9 +181,9 @@ export default function ProTipDetail() {
             <h1 className="text-3xl md:text-4xl font-bold text-[#1E2D3D] mb-3 leading-tight">
               {post.title}
             </h1>
-            {post.excerpt && (
+            {excerpt && (
               <p className="text-slate-500 text-base md:text-lg mb-6 leading-relaxed">
-                {post.excerpt}
+                {excerpt}
               </p>
             )}
             <div className="max-w-4xl text-slate-800">
