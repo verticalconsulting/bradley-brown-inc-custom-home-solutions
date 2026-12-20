@@ -5,7 +5,8 @@ import { queryClientInstance } from '@/lib/query-client'
 import NavigationTracker from '@/lib/NavigationTracker'
 import { pagesConfig } from './pages.config'
 import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
+import { initAttribution } from '@/lib/attribution';
 import RedirectHandler from './lib/RedirectHandler';
 import ErrorBoundary from './lib/ErrorBoundary';
 // Lazy-loaded pages (reduces initial bundle size — ~475 KiB savings on Home page)
@@ -13,6 +14,7 @@ const SEODashboard = lazy(() => import('./pages/SEODashboard'));
 const SiteImages = lazy(() => import('./pages/SiteImages'));
 const BlogAdmin = lazy(() => import('./pages/BlogAdmin'));
 const ConversionDashboard = lazy(() => import('./pages/ConversionDashboard'));
+const AttributionDashboard = lazy(() => import('./pages/AttributionDashboard'));
 const CRM = lazy(() => import('./pages/CRM'));
 const AgentChat = lazy(() => import('./pages/AgentChat'));
 const TikTokSync = lazy(() => import('./pages/TikTokSync'));
@@ -132,6 +134,7 @@ const AuthenticatedApp = () => {
       <Route path="/siteimages" element={<LayoutWrapper currentPageName="SiteImages"><AdminRoute><SiteImages /></AdminRoute></LayoutWrapper>} />
       <Route path="/blogadmin" element={<LayoutWrapper currentPageName="BlogAdmin"><AdminRoute><BlogAdmin /></AdminRoute></LayoutWrapper>} />
       <Route path="/conversiondashboard" element={<LayoutWrapper currentPageName="ConversionDashboard"><AdminRoute><ConversionDashboard /></AdminRoute></LayoutWrapper>} />
+      <Route path="/attribution" element={<LayoutWrapper currentPageName="AttributionDashboard"><AdminRoute><AttributionDashboard /></AdminRoute></LayoutWrapper>} />
       <Route path="/projects/historic-home-restoration" element={<LayoutWrapper currentPageName="HistoricHomeRestoration"><HistoricHomeRestoration /></LayoutWrapper>} />
       <Route path="/projects/barndominium-office-shop-brandon-ms" element={<LayoutWrapper currentPageName="BarndominiumOfficeShopBrandon"><BarndominiumOfficeShopBrandon /></LayoutWrapper>} />
       <Route path="/quote" element={<Navigate to="/estimate" replace />} />
@@ -205,6 +208,11 @@ const AuthenticatedApp = () => {
 
 
 function App() {
+
+  // Remember which ad, site or page brought this visitor in, for quote requests.
+  useEffect(() => {
+    initAttribution();
+  }, []);
 
   return (
     <HelmetProvider>

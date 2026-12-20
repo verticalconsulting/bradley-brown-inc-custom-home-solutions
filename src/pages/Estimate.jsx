@@ -10,6 +10,7 @@ import ContactStep from "@/components/quote/ContactStep";
 import EstimateResult from "@/components/quote/EstimateResult";
 import LeadCaptureForm from "@/components/LeadCaptureForm";
 import { trackMetaEvent } from "@/lib/metaEvents";
+import { getAttribution } from "@/lib/attribution";
 import { ChevronLeft, ChevronRight, Sparkles, Phone, CalendarClock } from "lucide-react";
 
 const STEPS = ["Project Type", "Details", "Design Inspiration", "Your Info", "Estimate"];
@@ -233,6 +234,7 @@ export default function Estimate() {
           design_style_prompt: data.design_style_prompt || undefined,
           style_preset: data.style_preset || undefined,
           captcha_pass: captchaPass || undefined,
+          ...getAttribution(),
         }),
         base44.entities.Lead.create({
           name: data.name,
