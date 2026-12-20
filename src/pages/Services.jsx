@@ -103,7 +103,7 @@ export default function Services() {
           <p className="text-slate-300 mt-4 max-w-2xl mx-auto text-base md:text-lg leading-relaxed">
             Licensed, insured, and trusted since 2005. From custom homes to emergency repairs, we bring Central Mississippi homeowners' visions to life.
           </p>
-          <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+          <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center" data-repair-target>
             <Link to="/estimate" className="inline-flex items-center justify-center gap-2 bg-[#C4922A] hover:bg-[#A37820] text-white px-8 py-5 min-h-[52px] rounded-full font-bold text-base transition-colors shadow-lg">
               <Sparkles className="w-5 h-5" /> Get My Free Estimate
             </Link>
