@@ -154,16 +154,16 @@
 /* Service box repair: one side comes loose, the carpenter taps it back. */
 @keyframes bb-board-loose {
   from { transform: none; }
-  to { transform: rotate(-3.5deg) translateY(8px); }
+  to { transform: rotate(-5deg) translateY(12px); }
 }
 .bb-board-loose {
   animation: bb-board-loose 0.45s ease-in forwards;
-  transform-origin: 15% 0%;
+  transform-origin: 8% 0%;
 }
 
 @keyframes bb-board-fixed {
-  0% { transform: rotate(-3.5deg) translateY(8px); }
-  55% { transform: rotate(1.2deg) translateY(-2px); }
+  0% { transform: rotate(-5deg) translateY(12px); }
+  55% { transform: rotate(1.5deg) translateY(-3px); }
   100% { transform: none; }
 }
 .bb-board-fixed {

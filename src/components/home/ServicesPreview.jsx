@@ -5,6 +5,7 @@ import { createPageUrl } from "@/utils";
 import { base44 } from "@/api/base44Client";
 import { ChevronRight } from "lucide-react";
 import { getServicePhoto } from "@/lib/servicePhotos";
+import { setRepairIntent } from "@/lib/repairIntent";
 import {
   CustomHomeIcon,
   KitchenIcon,
@@ -54,13 +55,6 @@ const defaultServices = [
 ];
 
 // Remembers which box was clicked so the page it opens can play the repair animation.
-const markRepairIntent = (path) => {
-  try {
-    sessionStorage.setItem("bb_repair_target", JSON.stringify({ path, at: Date.now() }));
-  } catch {
-    // storage blocked — the page simply opens without the animation
-  }
-};
 
 // Stable marketing content — cached by react-query (staleTime 10 min) so revisits
 // and back-navigation don't refetch. Home only mounts this section near the
@@ -115,7 +109,7 @@ export default function ServicesPreview() {
               <Link
                 key={i}
                 to={link}
-                onClick={() => markRepairIntent(link)}
+                onClick={() => setRepairIntent(link)}
                 className="block h-full"
               >
                 {card}

@@ -1,58 +1,69 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { CARPENTER_IMAGE } from "@/lib/servicePhotos";
+import { takeRepairIntent } from "@/lib/repairIntent";
 
-/* When a visitor clicks a service box on the home page, the box that carries the
-   same button on the page it opens comes loose on one side, a small carpenter runs
-   in, taps it back into place, and runs off. Plays once per click. */
-const INTENT_KEY = "bb_repair_target";
-const INTENT_TTL_MS = 10000;
+/* When a visitor clicks a service box on the home page, the box carrying the same
+   button on the page it opens comes loose on one side, a small carpenter runs in,
+   taps it back into place, and runs off. Plays once per click. */
+const FIND_TIMEOUT_MS = 6000;
 
 export default function CarpenterRepair() {
   const location = useLocation();
   const [phase, setPhase] = useState("idle");
   const timers = useRef([]);
+  const targetRef = useRef(null);
 
   useEffect(() => {
-    let intent = null;
-    try {
-      intent = JSON.parse(sessionStorage.getItem(INTENT_KEY) || "null");
-    } catch {
-      intent = null;
-    }
-    if (!intent || intent.path !== location.pathname || Date.now() - intent.at > INTENT_TTL_MS) return;
-    sessionStorage.removeItem(INTENT_KEY);
+    if (!takeRepairIntent(location.pathname)) return;
 
     const reduceMotion =
       typeof window.matchMedia === "function" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion) return;
 
-    const target = document.querySelector("[data-repair-target]");
-    if (!target) return;
-
     const later = (fn, ms) => timers.current.push(setTimeout(fn, ms));
+    const startedAt = Date.now();
 
-    later(() => {
-      setPhase("loose");
-      target.classList.add("bb-board-loose");
-    }, 700);
-    later(() => setPhase("running"), 1150);
-    later(() => setPhase("fixing"), 1950);
-    later(() => {
-      target.classList.remove("bb-board-loose");
-      target.classList.add("bb-board-fixed");
-    }, 2450);
-    later(() => setPhase("leaving"), 2650);
-    later(() => {
-      setPhase("idle");
-      target.classList.remove("bb-board-fixed");
-    }, 3500);
+    const play = (target) => {
+      targetRef.current = target;
+      later(() => {
+        setPhase("loose");
+        target.classList.add("bb-board-loose");
+      }, 400);
+      later(() => setPhase("running"), 850);
+      later(() => setPhase("fixing"), 1650);
+      later(() => {
+        target.classList.remove("bb-board-loose");
+        target.classList.add("bb-board-fixed");
+      }, 2150);
+      later(() => setPhase("leaving"), 2350);
+      later(() => {
+        setPhase("idle");
+        target.classList.remove("bb-board-fixed");
+      }, 3200);
+    };
+
+    // The destination page is lazy-loaded, so its button can appear a moment
+    // after the route changes. Keep looking briefly instead of giving up.
+    const waitForTarget = () => {
+      const el = document.querySelector("[data-repair-target]");
+      if (el) {
+        play(el);
+        return;
+      }
+      if (Date.now() - startedAt > FIND_TIMEOUT_MS) return;
+      later(waitForTarget, 120);
+    };
+    waitForTarget();
 
     return () => {
       timers.current.forEach(clearTimeout);
       timers.current = [];
-      target.classList.remove("bb-board-loose", "bb-board-fixed");
+      if (targetRef.current) {
+        targetRef.current.classList.remove("bb-board-loose", "bb-board-fixed");
+      }
+      targetRef.current = null;
     };
   }, [location.pathname]);
 
