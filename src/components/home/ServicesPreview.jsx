@@ -5,7 +5,7 @@ import { createPageUrl } from "@/utils";
 import { base44 } from "@/api/base44Client";
 import { ChevronRight } from "lucide-react";
 import { getServicePhoto } from "@/lib/servicePhotos";
-import { setRepairIntent } from "@/lib/repairIntent";
+import ServiceCard from "@/components/home/ServiceCard";
 import {
   CustomHomeIcon,
   KitchenIcon,
@@ -82,41 +82,7 @@ export default function ServicesPreview() {
             const Icon = iconMap[service.icon] || iconMap[service.slug] || HomeRenovationIcon;
             const photo = getServicePhoto(service);
             const link = service.link || (service.slug ? (slugToRoute[service.slug] || `/services/${service.slug}`) : null);
-            const card = (
-              <div className="group h-full p-6 border border-border rounded-xl bg-background cursor-hammer transition-all duration-300 ease-out will-change-transform hover:border-primary hover:shadow-2xl hover:-translate-y-2 hover:rotate-[1.2deg] hover:scale-[1.02]">
-                <div className="h-24 mb-4 flex items-end justify-center">
-                  {photo ? (
-                    <img
-                      src={photo.src}
-                      alt={photo.alt}
-                      width="200"
-                      height="200"
-                      loading="lazy"
-                      decoding="async"
-                      className="h-24 w-auto object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-2"
-                    />
-                  ) : (
-                    <div className="w-14 h-14 bg-gradient-to-br from-primary/10 to-primary/20 rounded-xl flex items-center justify-center group-hover:from-primary group-hover:to-primary/80 transition-all duration-300">
-                      <Icon className="w-7 h-7 text-primary group-hover:text-primary-foreground transition-colors" />
-                    </div>
-                  )}
-                </div>
-                <h3 className="font-bold text-foreground mb-2 group-hover:text-primary transition-colors">{service.name}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{service.short_description}</p>
-              </div>
-            );
-            return link ? (
-              <Link
-                key={i}
-                to={link}
-                onClick={() => setRepairIntent(link)}
-                className="block h-full"
-              >
-                {card}
-              </Link>
-            ) : (
-              <div key={i}>{card}</div>
-            );
+            return <ServiceCard key={i} service={service} photo={photo} Icon={Icon} link={link} />;
           })}
         </div>
 

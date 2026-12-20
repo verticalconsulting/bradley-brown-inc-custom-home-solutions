@@ -193,3 +193,16 @@
   to { transform: translateX(60vw); }
 }
 .bb-carpenter-out { animation: bb-carpenter-out 0.8s ease-in forwards; }
+
+/* Same run in/out, scaled to the service box it repairs. */
+@keyframes bb-card-carpenter-in {
+  from { transform: translateX(-180%); }
+  to { transform: translateX(0); }
+}
+.bb-card-carpenter-in { animation: bb-card-carpenter-in 0.7s ease-out forwards; }
+
+@keyframes bb-card-carpenter-out {
+  from { transform: translateX(0); }
+  to { transform: translateX(320%); }
+}
+.bb-card-carpenter-out { animation: bb-card-carpenter-out 0.75s ease-in forwards; }
