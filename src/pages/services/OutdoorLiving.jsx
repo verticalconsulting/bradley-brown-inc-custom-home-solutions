@@ -20,7 +20,7 @@ export default function OutdoorLiving() {
           heading: "Outdoor Living Built for Mississippi's Climate",
           paragraphs: [
             "Central Mississippi's long warm season means your outdoor space can be a second living room for most of the year. A well-designed outdoor living area doesn't just add square footage — it changes how your family spends time together. Friday night cookouts, Saturday morning coffee on the porch, Sunday football on the outdoor TV — this is what Mississippi living is all about.",
-            "Bradley Brown Inc. has been building outdoor living spaces across Brandon, Flowood, Pearl, Madison, and Rankin County since 2005. We design and build covered patios, outdoor kitchens, custom decks, pergolas, pool surrounds, and complete outdoor entertainment areas that stand up to Mississippi's heat, humidity, and storm season.",
+            "Bradley Brown Inc. is based in Brandon and serves homeowners in Brandon, Rankin County, and nearby Central Mississippi communities. For a Madison-area address, share the location and project details so the team can confirm whether the work is a fit.",
             "Every outdoor project we build is designed for durability. We use pressure-treated and composite decking, rust-resistant hardware, proper drainage, and weather-rated electrical components. Our outdoor kitchens are built with stainless steel cabinetry, stone or brick veneer, and commercial-grade grills that last for years.",
           ],
         },
@@ -58,14 +58,9 @@ export default function OutdoorLiving() {
         },
       ]}
       features={[
-        "Covered patios & porches with ceiling fans & lighting",
-        "Outdoor kitchens with grills, refrigerators & bar seating",
-        "Custom decks in wood, cedar & composite materials",
-        "Pergolas & pavilions for shade and style",
-        "Pool surrounds, cabanas & pool houses",
-        "Outdoor fireplaces & fire pits",
-        "Integrated outdoor lighting & electrical systems",
-        "Full permitting & code-compliant construction",
+        "Covered patios & porches",
+        "Outdoor kitchens",
+        "Custom decks",
       ]}
       faqs={answerFirst.faqs}
       testimonials={[{
@@ -77,6 +72,7 @@ export default function OutdoorLiving() {
         { url: "https://imagedelivery.net/dXRounTcgmfhZwbsZCZLTw/bbd98a0f-473a-4754-b6fd-2724101d1500/medium", alt: "Outdoor living space with covered patio by Bradley Brown Inc.", caption: "Covered patio with outdoor kitchen — Pearl, MS" },
       ]}
       relatedLinks={[
+        { to: "/outdoor-living-madison-ms", label: "Outdoor living near Madison, MS" },
         { to: "/protips/home-addition-ideas", label: "Home Addition Ideas & ROI Guide" },
         { to: "/pricing", label: "Pricing & Cost Guide" },
         { to: "/protips", label: "Pro Tips & Remodeling Advice" },

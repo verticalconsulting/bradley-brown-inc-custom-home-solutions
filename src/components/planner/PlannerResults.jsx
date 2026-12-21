@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Clock, AlertTriangle, CheckSquare, FileDown, FileText, RefreshCw, Phone } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import PlannerExportModal from "@/components/planner/PlannerExportModal";
+import { trackMetaEvent } from "@/lib/metaEvents";
 
 const LEAD_PROJECT_TYPES = {
   kitchen: "Kitchen Remodel",
@@ -145,6 +146,11 @@ export default function PlannerResults({ results, answers, onRestart }) {
     base44.analytics.track({
       eventName: "lead_captured",
       properties: { source: "renovation_planner", project_type: answers.project_type },
+    });
+
+    trackMetaEvent("Lead", {
+      content_name: "Renovation planner plan download",
+      content_category: answers.project_type || "general",
     });
 
     await generatePDF();

@@ -4,6 +4,8 @@ import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { base44 } from "@/api/base44Client";
 import { ChevronRight } from "lucide-react";
+import { getServicePhoto } from "@/lib/servicePhotos";
+import ServiceCard from "@/components/home/ServiceCard";
 import {
   CustomHomeIcon,
   KitchenIcon,
@@ -52,6 +54,8 @@ const defaultServices = [
   { name: "Barndominiums", short_description: "Custom steel-frame barndominiums combining living space, garages & workshops — built for Mississippi.", icon: "barndominiums", link: "/services/barndominiums" },
 ];
 
+// Remembers which box was clicked so the page it opens can play the repair animation.
+
 // Stable marketing content — cached by react-query (staleTime 10 min) so revisits
 // and back-navigation don't refetch. Home only mounts this section near the
 // viewport (VisibleMount), so the call never runs during initial page load.
@@ -76,21 +80,9 @@ export default function ServicesPreview() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {display.map((service, i) => {
             const Icon = iconMap[service.icon] || iconMap[service.slug] || HomeRenovationIcon;
+            const photo = getServicePhoto(service);
             const link = service.link || (service.slug ? (slugToRoute[service.slug] || `/services/${service.slug}`) : null);
-            const card = (
-              <div key={i} className="group p-6 border border-border rounded-xl hover:border-primary hover:shadow-lg transition-all duration-300 bg-background cursor-pointer h-full">
-                <div className="w-14 h-14 bg-gradient-to-br from-primary/10 to-primary/20 rounded-xl flex items-center justify-center mb-4 group-hover:from-primary group-hover:to-primary/80 transition-all duration-300">
-                  <Icon className="w-7 h-7 text-primary group-hover:text-primary-foreground transition-colors" />
-                </div>
-                <h3 className="font-bold text-foreground mb-2 group-hover:text-primary transition-colors">{service.name}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{service.short_description}</p>
-              </div>
-            );
-            return link ? (
-              <Link key={i} to={link} className="block h-full">{card}</Link>
-            ) : (
-              <div key={i}>{card}</div>
-            );
+            return <ServiceCard key={i} service={service} photo={photo} Icon={Icon} link={link} />;
           })}
         </div>
 

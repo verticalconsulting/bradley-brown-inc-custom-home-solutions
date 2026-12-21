@@ -144,3 +144,65 @@
     font-family: var(--font-heading);
   }
 }
+
+/* Hammer cursor for the home page service boxes (falls back to a pointer). */
+.cursor-hammer {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M19 29 L11 14' stroke='%238b5a2b' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M4 10 L12 4 L19 8 L11 14 Z' fill='%23c4922a' stroke='%23002857' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 10 6,
+    pointer;
+}
+
+/* Service box repair: one side comes loose, the carpenter taps it back. */
+@keyframes bb-board-loose {
+  from { transform: none; }
+  to { transform: rotate(-5deg) translateY(12px); }
+}
+.bb-board-loose {
+  animation: bb-board-loose 0.45s ease-in forwards;
+  transform-origin: 8% 0%;
+}
+
+@keyframes bb-board-fixed {
+  0% { transform: rotate(-5deg) translateY(12px); }
+  55% { transform: rotate(1.5deg) translateY(-3px); }
+  100% { transform: none; }
+}
+.bb-board-fixed {
+  animation: bb-board-fixed 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
+  transform-origin: 15% 0%;
+}
+
+@keyframes bb-carpenter-in {
+  from { transform: translateX(-60vw); }
+  to { transform: translateX(0); }
+}
+.bb-carpenter-in { animation: bb-carpenter-in 0.75s ease-out forwards; }
+
+@keyframes bb-carpenter-hammer {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  25% { transform: rotate(-7deg) translateY(-4px); }
+  50% { transform: rotate(5deg) translateY(2px); }
+  75% { transform: rotate(-5deg) translateY(-3px); }
+}
+.bb-carpenter-fix {
+  animation: bb-carpenter-hammer 0.5s ease-in-out;
+  transform-origin: bottom center;
+}
+
+@keyframes bb-carpenter-out {
+  from { transform: translateX(0); }
+  to { transform: translateX(60vw); }
+}
+.bb-carpenter-out { animation: bb-carpenter-out 0.8s ease-in forwards; }
+
+/* Same run in/out, scaled to the service box it repairs. */
+@keyframes bb-card-carpenter-in {
+  from { transform: translateX(-180%); }
+  to { transform: translateX(0); }
+}
+.bb-card-carpenter-in { animation: bb-card-carpenter-in 0.7s ease-out forwards; }
+
+@keyframes bb-card-carpenter-out {
+  from { transform: translateX(0); }
+  to { transform: translateX(320%); }
+}
+.bb-card-carpenter-out { animation: bb-card-carpenter-out 0.75s ease-in forwards; }

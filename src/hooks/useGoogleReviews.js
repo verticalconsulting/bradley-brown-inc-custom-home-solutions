@@ -17,6 +17,7 @@ function fetchGoogleReviews() {
           reviews: data.reviews,
           rating: data.rating || 5,
           count: data.user_ratings_total || data.reviews.length,
+          placeId: data.place_id || null,
         };
       }
       return cache;
@@ -31,7 +32,7 @@ function fetchGoogleReviews() {
 
 export function useGoogleReviews() {
   const [state, setState] = useState(() =>
-    cache || { reviews: [], rating: 5, count: 0, loading: true }
+    cache || { reviews: [], rating: 5, count: 0, placeId: null, loading: true }
   );
 
   useEffect(() => {
@@ -40,7 +41,7 @@ export function useGoogleReviews() {
       if (c) {
         setState({ ...c, loading: false });
       } else {
-        setState({ reviews: [], rating: 5, count: 0, loading: false });
+        setState({ reviews: [], rating: 5, count: 0, placeId: null, loading: false });
       }
     });
   }, []);

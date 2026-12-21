@@ -8,6 +8,7 @@ import { Phone, Mail, MapPin, Clock, CheckCircle, ChevronRight, MessageCircle, C
 import ContactTrustBar from "@/components/landing/ContactTrustBar";
 import BBBAccreditedBadge from "@/components/BBBAccreditedBadge";
 import { usePageImages } from "@/lib/usePageImages";
+import { getAttribution } from "@/lib/attribution";
 
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", message: "", project_type: "custom_home" });
@@ -33,6 +34,7 @@ export default function Contact() {
         description: form.message,
         project_type: form.project_type,
         status: "new",
+        ...getAttribution(),
       });
 
       base44.analytics.track({

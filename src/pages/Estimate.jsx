@@ -9,6 +9,8 @@ import DesignInspirationStep from "@/components/quote/DesignInspirationStep";
 import ContactStep from "@/components/quote/ContactStep";
 import EstimateResult from "@/components/quote/EstimateResult";
 import LeadCaptureForm from "@/components/LeadCaptureForm";
+import { trackMetaEvent } from "@/lib/metaEvents";
+import { getAttribution } from "@/lib/attribution";
 import { ChevronLeft, ChevronRight, Sparkles, Phone, CalendarClock } from "lucide-react";
 
 const STEPS = ["Project Type", "Details", "Design Inspiration", "Your Info", "Estimate"];
@@ -232,6 +234,7 @@ export default function Estimate() {
           design_style_prompt: data.design_style_prompt || undefined,
           style_preset: data.style_preset || undefined,
           captcha_pass: captchaPass || undefined,
+          ...getAttribution(),
         }),
         base44.entities.Lead.create({
           name: data.name,
@@ -265,6 +268,11 @@ export default function Estimate() {
           transaction_id: record?.id,
         });
       }
+
+      trackMetaEvent("Lead", {
+        content_name: "AI estimate request",
+        content_category: data.project_type || "general",
+      });
 
       // Notification delivery is best-effort and must not invalidate a saved
       // lead or block conversion measurement.

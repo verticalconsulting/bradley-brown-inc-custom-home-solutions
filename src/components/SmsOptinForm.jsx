@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { base44 } from "@/api/base44Client";
 import { CheckCircle, Send } from "lucide-react";
+import { trackMetaEvent } from "@/lib/metaEvents";
 
 const LOGO_URL = "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/render/image/public/base44-prod/public/699c758479c46f0580553750/0990d7b76_bradleybrowninc-logo2.png?width=336&height=140&quality=100&format=webp";
 
@@ -33,6 +34,11 @@ export default function SmsOptinForm() {
     base44.analytics.track({
       eventName: "sms_optin_submitted",
       properties: { source: "sms_optin_page" },
+    });
+
+    trackMetaEvent("Lead", {
+      content_name: "SMS opt-in",
+      content_category: "sms_optin",
     });
 
     setLoading(false);

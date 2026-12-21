@@ -9,6 +9,7 @@ import BottomTabBar from "@/components/BottomTabBar";
 const VisitorChatWidget = lazy(() => import("@/components/chat/VisitorChatWidget"));
 import CertificateBadge from "@/components/CertificateBadge";
 import BBBAccreditedBadge from "@/components/BBBAccreditedBadge";
+import CarpenterRepair from "@/components/CarpenterRepair";
 
 // Logo served through Supabase image rendering at 2–3× display size (167×70):
 // ~9 KB near-lossless WebP (quality=100) instead of the 109 KB 1024×428 PNG.
@@ -276,6 +277,9 @@ export default function Layout({ children, currentPageName }) {
       </main>
 
       <BottomTabBar currentPageName={currentPageName} />
+
+      {/* Plays the carpenter repair on a service page when a home page box was clicked */}
+      <CarpenterRepair />
 
       {/* Global chat widget (hidden on agent page) — mounted when idle */}
       {currentPageName !== "AgentChat" && chatReady && (

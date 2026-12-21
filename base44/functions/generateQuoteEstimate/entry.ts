@@ -124,9 +124,9 @@ Return ONLY valid JSON with these exact fields:
 
     const systemPrompt = 'You are a highly practical Central Mississippi home renovation estimator. Return only valid JSON. No markdown. No prose outside JSON.';
 
-    // gpt-5 uses the Responses API
+    // Responses API; gpt-5 was retired by OpenAI (404) — use the current model.
     const response = await openai.responses.create({
-      model: 'gpt-5',
+      model: 'gpt-5.4',
       max_output_tokens: 8000,
       input: [
         { role: 'system', content: systemPrompt },

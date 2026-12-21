@@ -6,6 +6,8 @@
 export const SITE_URL = "https://bradleybrowninc.com";
 export const SITE_NAME = "Bradley Brown Inc.";
 export const DEFAULT_OG_IMAGE = "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/699c758479c46f0580553750/0990d7b76_bradleybrowninc-logo2.png";
+/** 1200x630 raster card for social sharing — Facebook, LinkedIn and X do not render SVG. */
+export const DEFAULT_SOCIAL_IMAGE = "https://media.base44.com/images/public/699c758479c46f0580553750/a9622f609_blacklogobb.jpg/v1/fill/w_1200,h_630/a9622f609_blacklogobb.jpg";
 export const DEFAULT_DESCRIPTION =
   "Bradley Brown Inc. — licensed custom home builder and remodeler serving Brandon and Central Mississippi. Custom homes, renovations, additions, outdoor living.";
 
@@ -28,6 +30,7 @@ export const organizationSchema = ({
 } = {}) => ({
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": `${url}/#organization`,
   name,
   url,
   logo,

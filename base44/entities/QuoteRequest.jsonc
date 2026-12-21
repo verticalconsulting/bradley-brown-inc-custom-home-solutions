@@ -102,6 +102,40 @@
     "captcha_pass": {
       "type": "string",
       "description": "Signed proof that the submission passed the Turnstile captcha check"
+    },
+    "source_page": {
+      "type": "string",
+      "description": "Page the request was submitted from"
+    },
+    "landing_page": {
+      "type": "string",
+      "description": "First page of the visitor's visit"
+    },
+    "referrer": {
+      "type": "string",
+      "description": "External site that referred the visitor"
+    },
+    "utm_source": {
+      "type": "string"
+    },
+    "utm_medium": {
+      "type": "string"
+    },
+    "utm_campaign": {
+      "type": "string"
+    },
+    "utm_content": {
+      "type": "string"
+    },
+    "utm_term": {
+      "type": "string"
+    },
+    "gclid": {
+      "type": "string",
+      "description": "Google Ads click id, when the visit came from an ad click"
+    },
+    "device": {
+      "type": "string"
     }
   },
   "required": [

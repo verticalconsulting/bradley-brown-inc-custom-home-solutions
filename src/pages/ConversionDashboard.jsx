@@ -2,8 +2,9 @@ import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import {
   ShieldCheck, CheckCircle2, XCircle, AlertTriangle, RefreshCw,
-  Tag, Target, Activity, ExternalLink, Copy, Info, Zap, Eye
+  Tag, Target, Activity, ExternalLink, Copy, Info, Zap, Eye, BarChart3
 } from "lucide-react";
+import { Link } from "react-router-dom";
 
 // ── All known tags & conversions extracted from the codebase ─────────────────
 const TAGS = [
@@ -262,6 +263,12 @@ export default function ConversionDashboard() {
               </span>
             )}
           </div>
+          <Link
+            to="/attribution"
+            className="inline-flex items-center gap-2 mt-5 bg-white/10 hover:bg-white/20 text-white px-4 py-2.5 min-h-[44px] rounded-lg text-sm font-semibold transition-colors"
+          >
+            <BarChart3 className="w-4 h-4" /> See which ads &amp; pages bring in quote requests
+          </Link>
         </div>
       </div>
 
