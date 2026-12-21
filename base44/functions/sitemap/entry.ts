@@ -26,6 +26,7 @@ const STATIC_PAGES = [
   { url: "/bathroom-remodeling-brandon-ms", priority: "0.8", changefreq: "monthly" },
   { url: "/madison-ms-home-remodeling", priority: "0.8", changefreq: "monthly" },
   { url: "/custom-home-builder-madison-ms", priority: "0.8", changefreq: "monthly" },
+  { url: "/outdoor-living-madison-ms", priority: "0.8", changefreq: "monthly" },
   { url: "/protips", priority: "0.8", changefreq: "weekly" },
   { url: "/estimate", priority: "0.9", changefreq: "monthly" },
   { url: "/legal", priority: "0.3", changefreq: "yearly" },

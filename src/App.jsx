@@ -25,6 +25,7 @@ const LandingPricing = lazy(() => import('./pages/LandingPricing'));
 const BathroomRemodelingBrandon = lazy(() => import('./pages/BathroomRemodelingBrandon'));
 const MadisonRemodeling = lazy(() => import('./pages/MadisonRemodeling'));
 const MadisonCustomHomeBuilder = lazy(() => import('./pages/MadisonCustomHomeBuilder'));
+const MadisonOutdoorLiving = lazy(() => import('./pages/MadisonOutdoorLiving'));
 const Reviews = lazy(() => import('./pages/Reviews'));
 const SmsOptin = lazy(() => import('./pages/SmsOptin'));
 const LandingBrandonCustomHomeBuilder = lazy(() => import('./pages/LandingBrandonCustomHomeBuilder'));
@@ -160,6 +161,7 @@ const AuthenticatedApp = () => {
       <Route path="/bathroom-remodeling-brandon-ms" element={<LayoutWrapper currentPageName="BathroomRemodelingBrandon"><BathroomRemodelingBrandon /></LayoutWrapper>} />
       <Route path="/madison-ms-home-remodeling" element={<LayoutWrapper currentPageName="MadisonRemodeling"><MadisonRemodeling /></LayoutWrapper>} />
       <Route path="/custom-home-builder-madison-ms" element={<LayoutWrapper currentPageName="MadisonCustomHomeBuilder"><MadisonCustomHomeBuilder /></LayoutWrapper>} />
+      <Route path="/outdoor-living-madison-ms" element={<LayoutWrapper currentPageName="MadisonOutdoorLiving"><MadisonOutdoorLiving /></LayoutWrapper>} />
       <Route path="/reviews" element={<LayoutWrapper currentPageName="Reviews"><Reviews /></LayoutWrapper>} />
 
       {/* Barndominium redirects → /services/barndominiums */}
