@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ChevronRight, MapPin, Phone } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
@@ -8,8 +8,8 @@ import { base44 } from "@/api/base44Client";
 import { brandonCustomHomes } from "@/content/brandonCustomHomes";
 
 const canonical = "https://bradleybrowninc.com/custom-home-builder-madison-ms";
-const title = "Planning a Custom Home near Madison, MS? | Bradley Brown Inc.";
-const description = "Bradley Brown Inc. is a Brandon-based custom home builder. See a documented Brandon build and share your Madison-area property location to check availability.";
+const title = "Custom Home Builder near Madison, MS | Bradley Brown Inc.";
+const description = "Planning a custom home near Madison, MS? Bradley Brown Inc. is based in Brandon. Share your lot location and plans to check whether the address and project are a fit.";
 const project = brandonCustomHomes.projects[0];
 
 const schema = {
@@ -23,6 +23,20 @@ const schema = {
 };
 
 export default function MadisonCustomHomeBuilder() {
+  useEffect(() => {
+    // Remove only conflicting host fallback tags on this route. Helmet owns
+    // data-rh nodes. Restore fallbacks when leaving; do not change other pages.
+    const selector = [
+      'title', 'meta[name="description"]', 'meta[name="robots"]',
+      'meta[property^="og:"]', 'meta[name^="twitter:"]',
+      'link[rel="canonical"]'
+    ].join(',');
+    const fallbacks = [...document.head.querySelectorAll(selector)]
+      .filter((node) => !node.hasAttribute('data-rh'));
+    fallbacks.forEach((node) => node.remove());
+    return () => fallbacks.forEach((node) => document.head.appendChild(node));
+  }, []);
+
   const handleCall = () => base44.analytics.track({
     eventName: "phone_click",
     properties: { source: "madison_custom_home_page" },
