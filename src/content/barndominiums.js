@@ -1,20 +1,23 @@
 // Service facts checked against the live service, portfolio and estimate pages on 2026-12-07.
 // No statewide availability, numeric pricing, schedule, guarantee or review-rating claims.
 export const barndominiums = {
-  title: "Barndominium Builder in Brandon, MS | Bradley Brown Inc.",
-  description: "Barndominium construction in Brandon and Central Mississippi. Compare shell and turnkey scopes, plan your layout, and request an estimate.",
+  title: "Barndominium Builders in Mississippi | Brandon, MS",
+  description: "Compare barndominium builders in Mississippi. Bradley Brown Inc. builds in Brandon and Central Mississippi. Explore layouts and request an estimate.",
   canonical: "https://bradleybrowninc.com/services/barndominiums",
-  h1: "Barndominium Builder in Brandon, MS",
-  opening: [
-    "Bradley Brown Inc. builds barndominiums in Brandon and Central Mississippi.",
-    "To confirm whether we build at your address, include your property location when you request an estimate."
-  ],
+  h1: "Barndominium Builders in Mississippi",
+  opening: "Comparing barndominium builders in Mississippi? Bradley Brown Inc. offers barndominium construction in Brandon and Central Mississippi. Plans can combine living space, a garage, a workshop or storage. Share your property location and intended uses to confirm project fit and request an estimate.",
   sections: [
     {
       heading: "Barndominium layouts for living, garage and workshop space",
       paragraphs: [
         "A barndominium can bring residential living and practical work or storage areas into one building plan. Bradley Brown Inc.'s service includes personalized layouts combining living quarters, garages, workshops and hobby space. Discuss which areas need residential finishes and which will be used for vehicles, equipment or storage.",
         "Bring your layout priorities and any drawings you already have. The structure, room arrangement, access and interior finishes should be defined for your project rather than assumed from a standard package."
+      ]
+    },
+    {
+      heading: "Barndominium construction in Brandon and Central Mississippi",
+      paragraphs: [
+        "Bradley Brown Inc. is based in Brandon, Mississippi, and presents Central Mississippi as its barndominium service area. Share the property's location and proposed work to confirm availability. This is not a promise of service at every address in Mississippi."
       ]
     },
     {
