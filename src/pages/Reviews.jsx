@@ -13,23 +13,19 @@ const FALLBACK_PLACE_ID = "ChIJN-csyJmBgogRfI2lAxfsbrU";
 const PROJECT_TYPE_RULES = [
   {
     label: "Bathroom remodeling",
-    matches: (text) => /\bbathrooms?\b/i.test(text) && /\bremodel(?:ed|ing)?\b/i.test(text),
+    matches: (text) => /\bBrad(?:ley)?(?: Brown)?(?: Inc\.?)?(?: and his team)?\s+(?:has\s+)?(?:done|did|completed|performed)\b[\s\S]{0,300}\bbathrooms?\s+remodel/i.test(text),
   },
   {
     label: "Kitchen remodeling",
-    matches: (text) => /\bkitchen\b/i.test(text) && /\b(?:remodel\w*|demolition)\b/i.test(text),
+    matches: (text) => /\bour kitchen\b[\s\S]{0,240}\bBrad(?:ley)?(?: Brown)?(?: Inc\.?)?(?: and his team)?\b[\s\S]{0,140}\b(?:did|completed|performed)\b[\s\S]{0,100}\bremodel/i.test(text),
   },
   {
     label: "Custom home building",
-    matches: (text) => /\bcustom\s+(?:retirement\s+)?home\b/i.test(text),
+    matches: (text) => /\bdecided to build our custom (?:retirement )?home and immediately asked Brad to be our contractor\b/i.test(text),
   },
   {
     label: "Whole-home remodeling",
-    matches: (text) => /\b(?:total|whole[-\s]*)home\s+remodel(?:ed|ing)?\b/i.test(text),
-  },
-  {
-    label: "Home remodeling",
-    matches: (text) => /\bremodel(?:ed|ing)?\b/i.test(text),
+    matches: (text) => /\bwe used Bradley Brown Inc\. for our total home remodel\b/i.test(text),
   },
 ];
 
@@ -37,8 +33,8 @@ const REVIEW_LOCATIONS = [
   "Brandon", "Flowood", "Pearl", "Richland", "Madison", "Ridgeland",
   "Jackson", "Clinton", "Florence", "Pelahatchie", "Raymond", "Byram",
 ].map((city) => ({
-  label: city,
-  pattern: new RegExp(`\\b(?:in|near|from|around)\\s+${city}\\b|\\b${city}\\s*,\\s*(?:MS|Mississippi)\\b|\\b${city}\\s+Mississippi\\b`, "i"),
+  label: `${city}, MS`,
+  pattern: new RegExp(`\\b(?:built|build|remodel(?:ed|ing)?|renovat(?:e|ed|ing|ion)|addition|project|construction)\\b[^.!?]{0,100}\\bin\\s+${city}\\b|\\b(?:our|the)\\s+(?:home|house|project)\\s+in\\s+${city}\\b`, "i"),
 }));
 
 function groupReviewsByDetails(reviews) {
