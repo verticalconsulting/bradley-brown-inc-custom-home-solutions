@@ -33,7 +33,7 @@ const REVIEW_LOCATIONS = [
   "Brandon", "Flowood", "Pearl", "Richland", "Madison", "Ridgeland",
   "Jackson", "Clinton", "Florence", "Pelahatchie", "Raymond", "Byram",
 ].map((city) => ({
-  label: `${city}, MS`,
+  label: city,
   pattern: new RegExp(`\\b(?:our|the)\\s+(?:home|house|custom home|bathroom|kitchen|project)\\s+in\\s+${city}\\b|\\bour\\s+(?:${city})\\s+(?:home|house|project)\\b`, "i"),
 }));
 
@@ -148,7 +148,7 @@ export default function Reviews() {
           <>
             <div className="space-y-8">
               <p className="max-w-3xl mx-auto text-center text-sm leading-relaxed text-slate-600">
-                Browse feedback by the work reviewers describe. Project and location labels are based only on details stated in each review.
+                Browse feedback by the work reviewers describe. Project labels are based only on details stated in each review; location labels appear only when a review clearly identifies where the project took place.
                 {!hasReviewLocations && " None of the reviews shown names a project location."}
               </p>
 
