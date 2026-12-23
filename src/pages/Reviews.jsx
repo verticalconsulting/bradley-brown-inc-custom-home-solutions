@@ -10,6 +10,52 @@ import { useGoogleReviews } from "@/hooks/useGoogleReviews";
 const SITE = "https://bradleybrowninc.com";
 const FALLBACK_PLACE_ID = "ChIJN-csyJmBgogRfI2lAxfsbrU";
 
+const PROJECT_TYPE_RULES = [
+  {
+    label: "Bathroom remodeling",
+    matches: (text) => /\bBrad and his team did an outstanding job on our two bathroom remodels\b/i.test(text),
+  },
+  {
+    label: "Kitchen remodeling",
+    matches: (text) => /\bWe had a complete demolition of our kitchen\b[\s\S]{0,180}\bBrad and his team of professional craftsmen then did the total remodel project\b/i.test(text),
+  },
+  {
+    label: "Custom home building",
+    matches: (text) => /\bdecided to build our custom retirement home and immediately asked Brad to be our contractor\b/i.test(text),
+  },
+  {
+    label: "Whole-home remodeling",
+    matches: (text) => /\bWe used Bradley Brown Inc\. for our total home remodel\b/i.test(text),
+  },
+];
+
+const REVIEW_LOCATIONS = [
+  "Brandon", "Flowood", "Pearl", "Richland", "Madison", "Ridgeland",
+  "Jackson", "Clinton", "Florence", "Pelahatchie", "Raymond", "Byram",
+].map((city) => ({
+  label: city,
+  pattern: new RegExp(`\\b(?:our|the)\\s+(?:home|house|custom home|bathroom|kitchen|project)\\s+in\\s+${city}\\b|\\bour\\s+(?:${city})\\s+(?:home|house|project)\\b`, "i"),
+}));
+
+function groupReviewsByDetails(reviews) {
+  const groups = new Map();
+
+  reviews.forEach((review, index) => {
+    const text = typeof review.text === "string" ? review.text : "";
+    const projectType = PROJECT_TYPE_RULES.find((rule) => rule.matches(text))?.label
+      || "Project type not stated in review";
+    const location = REVIEW_LOCATIONS.find((entry) => entry.pattern.test(text))?.label || null;
+    const key = `${projectType}|${location || "not-stated"}`;
+
+    if (!groups.has(key)) {
+      groups.set(key, { key, projectType, location, reviews: [] });
+    }
+    groups.get(key).reviews.push({ review, index });
+  });
+
+  return Array.from(groups.values());
+}
+
 const buildSchema = (reviews, rating, count) => {
   const graph = [
     {
@@ -58,6 +104,8 @@ export default function Reviews() {
   const profileUrl = `https://search.google.com/local/reviews?placeid=${id}`;
 
   const schema = useMemo(() => buildSchema(reviews, rating, count), [reviews, rating, count]);
+  const reviewGroups = useMemo(() => groupReviewsByDetails(reviews), [reviews]);
+  const hasReviewLocations = reviewGroups.some((group) => group.location);
 
   return (
     <div className="min-h-screen bg-background">
@@ -98,13 +146,36 @@ export default function Reviews() {
 
         {!loading && reviews.length > 0 && (
           <>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {reviews.map((review, index) => (
-                <GoogleReviewCard
-                  key={`${review.author_name}-${index}`}
-                  review={review}
-                  profileUrl={profileUrl}
-                />
+            <div className="space-y-8">
+              <p className="max-w-3xl mx-auto text-center text-sm leading-relaxed text-slate-600">
+                Browse feedback by the work reviewers describe. Project labels are based only on details stated in each review; location labels appear only when a review clearly identifies where the project took place.
+                {!hasReviewLocations && " None of the reviews shown names a project location."}
+              </p>
+
+              {reviewGroups.map((group, groupIndex) => (
+                <section
+                  key={group.key}
+                  aria-labelledby={`review-group-${groupIndex}`}
+                  className="space-y-4"
+                >
+                  <div className="flex flex-wrap items-center justify-center gap-3">
+                    <h2 id={`review-group-${groupIndex}`} className="text-xl md:text-2xl font-bold text-foreground">
+                      {group.projectType}
+                    </h2>
+                    <span className="rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-800">
+                      {group.location || "Project location not stated"}
+                    </span>
+                  </div>
+                  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    {group.reviews.map(({ review, index }) => (
+                      <GoogleReviewCard
+                        key={`${review.author_name}-${index}`}
+                        review={review}
+                        profileUrl={profileUrl}
+                      />
+                    ))}
+                  </div>
+                </section>
               ))}
             </div>
 
