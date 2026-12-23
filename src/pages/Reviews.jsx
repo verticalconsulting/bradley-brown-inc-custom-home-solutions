@@ -13,19 +13,19 @@ const FALLBACK_PLACE_ID = "ChIJN-csyJmBgogRfI2lAxfsbrU";
 const PROJECT_TYPE_RULES = [
   {
     label: "Bathroom remodeling",
-    matches: (text) => /\bBrad(?:ley)?(?: Brown)?(?: Inc\.?)?(?: and his team)?\s+(?:has\s+)?(?:done|did|completed|performed)\b[\s\S]{0,300}\bbathrooms?\s+remodel/i.test(text),
+    matches: (text) => /\bBrad and his team did an outstanding job on our two bathroom remodels\b/i.test(text),
   },
   {
     label: "Kitchen remodeling",
-    matches: (text) => /\bour kitchen\b[\s\S]{0,240}\bBrad(?:ley)?(?: Brown)?(?: Inc\.?)?(?: and his team)?\b[\s\S]{0,140}\b(?:did|completed|performed)\b[\s\S]{0,100}\bremodel/i.test(text),
+    matches: (text) => /\bWe had a complete demolition of our kitchen\b[\s\S]{0,180}\bBrad and his team of professional craftsmen then did the total remodel project\b/i.test(text),
   },
   {
     label: "Custom home building",
-    matches: (text) => /\bdecided to build our custom (?:retirement )?home and immediately asked Brad to be our contractor\b/i.test(text),
+    matches: (text) => /\bdecided to build our custom retirement home and immediately asked Brad to be our contractor\b/i.test(text),
   },
   {
     label: "Whole-home remodeling",
-    matches: (text) => /\bwe used Bradley Brown Inc\. for our total home remodel\b/i.test(text),
+    matches: (text) => /\bWe used Bradley Brown Inc\. for our total home remodel\b/i.test(text),
   },
 ];
 
@@ -34,7 +34,7 @@ const REVIEW_LOCATIONS = [
   "Jackson", "Clinton", "Florence", "Pelahatchie", "Raymond", "Byram",
 ].map((city) => ({
   label: `${city}, MS`,
-  pattern: new RegExp(`\\b(?:built|build|remodel(?:ed|ing)?|renovat(?:e|ed|ing|ion)|addition|project|construction)\\b[^.!?]{0,100}\\bin\\s+${city}\\b|\\b(?:our|the)\\s+(?:home|house|project)\\s+in\\s+${city}\\b`, "i"),
+  pattern: new RegExp(`\\b(?:our|the)\\s+(?:home|house|custom home|bathroom|kitchen|project)\\s+in\\s+${city}\\b|\\bour\\s+(?:${city})\\s+(?:home|house|project)\\b`, "i"),
 }));
 
 function groupReviewsByDetails(reviews) {
@@ -163,7 +163,7 @@ export default function Reviews() {
                       {group.projectType}
                     </h2>
                     <span className="rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-800">
-                      {group.location || "Location not stated in review"}
+                      {group.location || "Project location not stated"}
                     </span>
                   </div>
                   <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
