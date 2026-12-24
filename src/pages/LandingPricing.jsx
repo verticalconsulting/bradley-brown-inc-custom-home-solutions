@@ -36,7 +36,7 @@ const schema = {
     {
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "How much does a home renovation cost in Mississippi?", "acceptedAnswer": { "@type": "Answer", "text": "Renovation costs in the Brandon and Rankin County area typically range from $50–$150 per sq ft depending on scope and materials. Kitchen remodels start around $25,000 and bathrooms from $10,000. Call us for a free, detailed estimate specific to your home." } },
+        { "@type": "Question", "name": "How much does a home renovation cost in Mississippi?", "acceptedAnswer": { "@type": "Answer", "text": "Renovation costs in the Brandon and Rankin County area typically range from $75–$200 per sq ft depending on scope and materials. Kitchen remodels start around $25,000 and bathrooms from $10,000. Call us for a free, detailed estimate specific to your home." } },
         { "@type": "Question", "name": "Do you offer financing options?", "acceptedAnswer": { "@type": "Answer", "text": "We can discuss flexible payment schedules on larger projects. Call (844) 351-4154 to talk through options." } }
       ]
     }
@@ -48,13 +48,13 @@ const pricing = [
   { service: "Kitchen Remodel", range: "$25,000–$100,000+", note: "Cabinets, countertops, appliances, flooring" },
   { service: "Bathroom Remodel", range: "$10,000–$50,000", note: "Tile, vanities, fixtures, walk-in showers" },
   { service: "Room Addition", range: "$100–$200 / sq ft", note: "Seamless addition matching your home's style" },
-  { service: "Whole-Home Renovation", range: "$50–$150 / sq ft", note: "Interior gut-and-rebuild or selective updates" },
+  { service: "Whole-Home Renovation", range: "$75–$200 / sq ft", note: "Interior gut-and-rebuild or selective updates" },
   { service: "Outdoor Living / Deck", range: "$15,000–$80,000", note: "Patios, pergolas, outdoor kitchens" },
   { service: "Barndominium / Man Cave", range: "$150–$250 / sq ft", note: "Custom specialty builds" },
 ];
 
 const faqs = [
-  { question: "How much does a home renovation cost in Mississippi?", answer: "Renovation costs in the Brandon and Rankin County area typically range from $50–$150 per sq ft. Kitchen remodels start at $25,000 and bathrooms from $10,000. The best way to know is to call us at (844) 351-4154 — estimates are always free." },
+  { question: "How much does a home renovation cost in Mississippi?", answer: "Renovation costs in the Brandon and Rankin County area typically range from $75–$200 per sq ft. Kitchen remodels start at $25,000 and bathrooms from $10,000. The best way to know is to call us at (844) 351-4154 — estimates are always free." },
   { question: "Why isn't your pricing more specific?", answer: "Every home is different. Costs depend on design choices, existing conditions, materials, and site access. We give transparent, itemized quotes — not ballpark guesses — after seeing your project in person." },
   { question: "How do you price a project?", answer: "We visit your home, review your goals, and build a detailed line-item estimate. You'll see exactly what you're paying for before any work begins." },
   { question: "Do you offer any warranties?", answer: "Yes. We stand behind our work. We stand behind our work, and material warranties pass through directly from manufacturers." },
