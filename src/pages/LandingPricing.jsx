@@ -50,7 +50,7 @@ const pricing = [
   { service: "Room Addition", range: "$100–$200 / sq ft", note: "Seamless addition matching your home's style" },
   { service: "Whole-Home Renovation", range: "$50–$150 / sq ft", note: "Interior gut-and-rebuild or selective updates" },
   { service: "Outdoor Living / Deck", range: "$15,000–$80,000", note: "Patios, pergolas, outdoor kitchens" },
-  { service: "Barndominium / Man Cave", range: "$75–$150 / sq ft", note: "Custom specialty builds" },
+  { service: "Barndominium / Man Cave", range: "$150–$250 / sq ft", note: "Custom specialty builds" },
 ];
 
 const faqs = [
