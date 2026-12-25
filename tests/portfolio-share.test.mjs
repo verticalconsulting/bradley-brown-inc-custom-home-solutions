@@ -120,6 +120,21 @@ test("missing browser APIs fail safely", async () => {
   assert.equal(await sharePortfolio({}), "manual");
 });
 
+test("portfolio connects documented work to the existing reviews page without assigning project reviews", async () => {
+  const page = await readFile(new URL("../src/pages/Portfolio.jsx", import.meta.url), "utf8");
+  const featuredProject = page.indexOf("Featured Project Story");
+  const reviewLink = page.indexOf('<Link\n            to="/reviews"');
+  const instagramFeed = page.indexOf("{/* Instagram Feed */}");
+
+  assert.match(page, /Read customer reviews/);
+  assert.match(page, /Browse customer feedback alongside the completed work shown in this portfolio\./);
+  assert.ok(featuredProject >= 0 && featuredProject < reviewLink);
+  assert.ok(reviewLink < instagramFeed);
+  assert.match(page, /View the Project/);
+  assert.match(page, /to="\/projects\/barndominium-office-shop-brandon-ms"/);
+  assert.doesNotMatch(page, /review.{0,50}(?:Barndominium|Pelahatchie|Custom Home Remodel)/i);
+});
+
 test("share panel is in normal document flow before gallery and preserves published filter", async () => {
   const page = await readFile(new URL("../src/pages/Portfolio.jsx", import.meta.url), "utf8");
   const panel = await readFile(new URL("../src/components/portfolio/PortfolioShare.jsx", import.meta.url), "utf8");

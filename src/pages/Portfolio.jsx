@@ -195,6 +195,21 @@ export default function Portfolio() {
           </div>
         </div>
 
+        <section className="mt-8 bg-white border border-gray-200 rounded-xl p-6 md:flex md:items-center md:justify-between md:gap-6">
+          <div>
+            <h2 className="text-xl font-bold text-[#1E2D3D]">Read customer reviews</h2>
+            <p className="text-slate-600 text-sm mt-2 max-w-2xl">
+              Browse customer feedback alongside the completed work shown in this portfolio.
+            </p>
+          </div>
+          <Link
+            to="/reviews"
+            className="inline-flex items-center gap-2 mt-4 md:mt-0 bg-[#003D82] hover:bg-[#002857] text-white px-5 py-2.5 rounded-lg font-semibold text-sm transition-colors"
+          >
+            View customer reviews <ChevronRight className="w-4 h-4" />
+          </Link>
+        </section>
+
         {/* Instagram Feed */}
         <div className="mt-16">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6">
